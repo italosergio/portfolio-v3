@@ -73,14 +73,26 @@ export default function App() {
 
         <section className="produto" id="eloturi">
           <div className="wrap produto-grid">
-            <div className="produto-logo">
-              <img src={produtoPrincipal.imagem} alt="Logo do EloTuri" />
+            <div className="produto-visual">
+              <div className="produto-logo">
+                <img src={produtoPrincipal.imagem} alt="Logo do EloTuri" />
+              </div>
+              <div className="produto-numeros">
+                <div><strong>21</strong><span>hospedagens na rede</span></div>
+                <div><strong>Tempo real</strong><span>disponibilidade atualizada</span></div>
+                <div><strong>Direto</strong><span>contato pelo WhatsApp</span></div>
+              </div>
             </div>
             <div>
               <p className="eyebrow">Produto principal</p>
               <h2>{produtoPrincipal.nome}</h2>
               <p className="slogan">“{produtoPrincipal.slogan}”</p>
               <p className="lead">{produtoPrincipal.descricao}</p>
+              <ul className="produto-lista">
+                <li><strong>Para agências:</strong> encontre hospedagem com vaga cruzando data, preço, localização e características — sem ligar de pousada em pousada.</li>
+                <li><strong>Para hospedagens:</strong> atualize sua disponibilidade uma vez e seja encontrada pelas agências da região, na alta e na baixa temporada.</li>
+                <li><strong>Sem intermediário:</strong> a negociação acontece direto entre agência e hospedagem, pelo WhatsApp.</li>
+              </ul>
               <div className="tags">
                 {produtoPrincipal.tags.map((t) => <span key={t} className="chip">{t}</span>)}
               </div>

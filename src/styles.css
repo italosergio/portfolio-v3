@@ -144,3 +144,16 @@ h3{margin:.5rem 0 .3rem;font-size:1.35rem}
 
 .card-link{text-decoration:none;color:inherit;cursor:pointer}
 .card-link:focus-visible{outline:2px solid var(--ciano);outline-offset:3px}
+
+.produto{position:relative;padding:88px 0;background:radial-gradient(800px 420px at 12% 20%,rgba(13,148,136,.22),transparent 60%),radial-gradient(700px 380px at 92% 85%,rgba(217,164,65,.14),transparent 60%),linear-gradient(160deg,var(--navy-3),var(--navy-2))}
+.produto-visual{display:flex;flex-direction:column;gap:18px}
+.produto-logo{box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.produto-numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.produto-numeros div{background:rgba(4,18,46,.65);border:1px solid var(--linha);border-radius:14px;padding:14px;text-align:center}
+.produto-numeros strong{display:block;color:var(--ciano);font-size:1.25rem}
+.produto-numeros span{color:var(--suave);font-size:.82rem}
+.produto-lista{list-style:none;padding:0;margin:22px 0;display:flex;flex-direction:column;gap:14px}
+.produto-lista li{position:relative;padding-left:30px;color:var(--suave);line-height:1.6}
+.produto-lista li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--ciano),#0d9488);box-shadow:0 0 14px rgba(34,211,238,.55)}
+.produto-lista strong{color:var(--texto)}
+.produto .slogan{font-size:1.45rem}
