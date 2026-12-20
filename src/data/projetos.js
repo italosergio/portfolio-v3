@@ -37,7 +37,7 @@ export const projetos = [
     rotulo: 'Prospecção · cliente real',
     descricao: 'Site portfólio para restaurante e bar na Beira Rio, em Barreirinhas, em duas versões: Clássica e Premium.',
     url: 'https://o-jacare-pub.vercel.app',
-    imagem: '/images/o-jacare-pub.webp',
+    imagem: '/images/capa-o-jacare-pub-hero.webp',
     tags: ['Restaurante', 'Beira Rio'],
   },
   {
@@ -46,7 +46,7 @@ export const projetos = [
     rotulo: 'Conceito fictício',
     descricao: 'Agência fictícia dos Lençóis com seis roteiros e montador de roteiro interativo que envia a sugestão ao WhatsApp.',
     url: 'https://areia-serena-viagens.vercel.app',
-    imagem: '/images/areia-serena.webp',
+    imagem: '/images/capa-areia-serena-hero.webp',
     tags: ['Agência', 'Roteiros'],
   },
   {
@@ -55,7 +55,7 @@ export const projetos = [
     rotulo: 'Conceito fictício',
     descricao: 'Restaurante fictício de cozinha regional nos Lençóis, com cardápio, galeria e reserva pelo WhatsApp.',
     url: 'https://mesa-de-areia.vercel.app',
-    imagem: '/images/mesa-de-areia.webp',
+    imagem: '/images/capa-mesa-de-areia-hero.webp',
     tags: ['Restaurante', 'Cozinha regional'],
   },
   {
@@ -64,7 +64,7 @@ export const projetos = [
     rotulo: 'Conceito fictício',
     descricao: 'Pousada fictícia cinematográfica nos Lençóis — estudo de site profissional com hero imersivo e reserva guiada.',
     url: 'https://home-duna.vercel.app',
-    imagem: '/images/home-duna.webp',
+    imagem: '/images/capa-home-duna-hero.webp',
     tags: ['Hospedagem', 'Cinematográfico'],
   },
 ];
