@@ -46,9 +46,11 @@ export default function App() {
         <section className="hero">
           <div className="wrap hero-grid">
             <div>
-              <p className="eyebrow">Barreirinhas · Lençóis Maranhenses</p>
-              <h1>
-                Tecnologia que conecta <span>o turismo</span> dos Lençóis.
+              <p className="eyebrow">Ítalo Sérgio · Barreirinhas · Lençóis Maranhenses</p>
+              <h1 className="hero-titulo">
+                Programador de<br />
+                <span className="ciano">tecnologia para</span><br />
+                <span className="dourado">o turismo</span>
               </h1>
               <p className="lead">
                 Sou Ítalo Sérgio, programador. Desenvolvo plataformas e sites para agências, hospedagens, restaurantes e
@@ -61,6 +63,10 @@ export default function App() {
             </div>
             <figure className="foto-hero">
               <img src="/images/italo-sergio.webp" alt="Ítalo Sérgio, programador, em sua estação de trabalho" />
+              <figcaption>
+                <strong>Ítalo Sérgio</strong>
+                <span>Programador · Barreirinhas, MA</span>
+              </figcaption>
             </figure>
           </div>
         </section>

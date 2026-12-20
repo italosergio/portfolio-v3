@@ -128,3 +128,12 @@ h3{margin:.5rem 0 .3rem;font-size:1.35rem}
 
 .btn-header{padding:8px 16px!important;font-size:.88rem!important;border-radius:999px;white-space:nowrap}
 @media(max-width:640px){.btn-header{padding:7px 12px!important;font-size:.8rem!important}}
+
+.hero{position:relative;padding:96px 0 84px;background:linear-gradient(90deg,rgba(3,16,42,.94) 0%,rgba(3,16,42,.82) 46%,rgba(3,16,42,.45) 100%),url('/images/lencois-bg.webp') center/cover no-repeat}
+.hero-titulo{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.02em;margin:.4rem 0 1rem}
+.hero-titulo .ciano{color:var(--ciano)}
+.hero-titulo .dourado{color:var(--dourado)}
+.foto-hero{margin:0;border-radius:22px;overflow:hidden;border:1px solid rgba(148,184,255,.35);box-shadow:0 24px 60px rgba(0,0,0,.45);background:var(--navy-2)}
+.foto-hero img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:top;display:block}
+.foto-hero figcaption{padding:14px 18px;display:flex;flex-direction:column;gap:2px;background:rgba(4,18,46,.92)}
+.foto-hero figcaption span{color:var(--suave);font-size:.88rem}
