@@ -1,0 +1,273 @@
+import { useState } from 'react';
+import { contato, produtoPrincipal, projetos } from './data/projetos.js';
+
+const filtros = [
+  ['todos', 'Todos'],
+  ['cliente', 'Clientes reais'],
+  ['conceito', 'Conceitos'],
+];
+
+function WhatsIcon() {
+  return (
+    <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true">
+      <path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4.6 27l5.6-1.4c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.4 9.4 10.2 4.7 16 4.7S26.6 9.4 26.6 15 21.8 24.7 16 24.7zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.2 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z" />
+    </svg>
+  );
+}
+
+export default function App() {
+  const [filtro, setFiltro] = useState('todos');
+  const visiveis = projetos.filter((p) => filtro === 'todos' || p.categoria === filtro);
+
+  return (
+    <>
+      <header className="header">
+        <a className="brand" href="#topo" aria-label="Ítalo Sérgio — início">
+          <img className="brand-logo" src="/images/logo-is-dev-simbolo.webp" alt="Logo IS DEV de Ítalo Sérgio" />
+          <span className="brand-text">
+            Ítalo Sérgio
+            <small>Programador · tecnologia para turismo</small>
+          </span>
+        </a>
+        <nav className="nav">
+          <a href="#eloturi">EloTuri</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#processo">Processo</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#faq">FAQ</a>
+          <a className="btn btn-ciano" href={contato.whatsapp} target="_blank" rel="noreferrer">
+            Falar no WhatsApp
+          </a>
+        </nav>
+      </header>
+
+      <main id="topo">
+        <section className="hero">
+          <div className="wrap hero-grid">
+            <div>
+              <p className="eyebrow">Barreirinhas · Lençóis Maranhenses</p>
+              <h1>
+                Tecnologia que conecta <span>o turismo</span> dos Lençóis.
+              </h1>
+              <p className="lead">
+                Sou Ítalo Sérgio, programador. Desenvolvo plataformas e sites para agências, hospedagens, restaurantes e
+                passeios — do produto principal, o EloTuri, a sites que vendem pelo WhatsApp.
+              </p>
+              <div className="hero-cta">
+                <a className="btn btn-ciano btn-big" href="#eloturi">Conhecer o EloTuri</a>
+                <a className="btn btn-ghost btn-big" href="#projetos">Ver projetos</a>
+              </div>
+            </div>
+            <figure className="foto-hero">
+              <img src="/images/italo-sergio.webp" alt="Ítalo Sérgio, programador, em sua estação de trabalho" />
+            </figure>
+          </div>
+        </section>
+
+        <section className="produto" id="eloturi">
+          <div className="wrap produto-grid">
+            <div className="produto-logo">
+              <img src={produtoPrincipal.imagem} alt="Logo do EloTuri" />
+            </div>
+            <div>
+              <p className="eyebrow">Produto principal</p>
+              <h2>{produtoPrincipal.nome}</h2>
+              <p className="slogan">“{produtoPrincipal.slogan}”</p>
+              <p className="lead">{produtoPrincipal.descricao}</p>
+              <div className="tags">
+                {produtoPrincipal.tags.map((t) => <span key={t} className="chip">{t}</span>)}
+              </div>
+              <a className="btn btn-dourado btn-big" href={produtoPrincipal.url} target="_blank" rel="noreferrer">
+                Acessar o EloTuri →
+              </a>
+            </div>
+          </div>
+        </section>
+
+
+        <section className="secao" id="servicos">
+          <div className="wrap">
+            <p className="eyebrow">O que eu faço</p>
+            <h2>Serviços para o turismo vender melhor</h2>
+            <p className="lead">Tecnologia pensada para quem vive do turismo nos Lençóis — sem complicar a operação de quem atende.</p>
+            <div className="grade-4">
+              <article className="mini-card"><h3>Sites para turismo</h3><p>Sites profissionais e rápidos para apresentar seu negócio, seus passeios, quartos ou cardápio — com botão direto para reserva.</p></article>
+              <article className="mini-card"><h3>Plataformas e produtos digitais</h3><p>Produtos como o EloTuri: disponibilidade em tempo real, busca com filtros e contato direto entre empresas do setor.</p></article>
+              <article className="mini-card"><h3>Presença digital completa</h3><p>Agências, pousadas, restaurantes e passeios com link profissional para a bio do Instagram e para parceiros.</p></article>
+              <article className="mini-card"><h3>Automação e organização</h3><p>Fluxos que organizam a operação: pedidos e reservas chegando estruturados no WhatsApp, sem retrabalho.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section className="projetos" id="projetos">
+          <div className="wrap">
+            <p className="eyebrow">Portfólio</p>
+            <h2>Projetos publicados</h2>
+            <p className="lead">
+              Sites reais de prospecção e conceitos fictícios — novos projetos entram aqui todos os dias.
+            </p>
+            <div className="filtros" role="tablist" aria-label="Filtrar projetos">
+              {filtros.map(([id, rotulo]) => (
+                <button
+                  key={id}
+                  className={filtro === id ? 'filtro ativo' : 'filtro'}
+                  onClick={() => setFiltro(id)}
+                >
+                  {rotulo}
+                </button>
+              ))}
+            </div>
+            <div className="cards">
+              {visiveis.map((p) => (
+                <article className="card" key={p.nome}>
+                  <img src={p.imagem} alt={p.nome} loading="lazy" />
+                  <div className="corpo">
+                    <span className={`chip ${p.categoria}`}>{p.rotulo}</span>
+                    <h3>{p.nome}</h3>
+                    <p>{p.descricao}</p>
+                    <div className="tags">
+                      {p.tags.map((t) => <span key={t} className="chip suave">{t}</span>)}
+                    </div>
+                    <a className="visitar" href={p.url} target="_blank" rel="noreferrer">
+                      Visitar site →
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
+        <section className="secao alt" id="processo">
+          <div className="wrap">
+            <p className="eyebrow">Como eu trabalho</p>
+            <h2>Do entendimento à evolução diária</h2>
+            <ol className="passos">
+              <li><span>1</span><div><strong>Entender o negócio</strong><p>Como você vende hoje, quem é seu cliente e onde a operação trava.</p></div></li>
+              <li><span>2</span><div><strong>Protótipo</strong><p>Você vê o site funcionando antes de qualquer publicação, com sua logo e suas fotos.</p></div></li>
+              <li><span>3</span><div><strong>Aprovação</strong><p>Ajustes de texto, fotos e seções até ficar do seu jeito. Nada vai ao ar sem seu ok.</p></div></li>
+              <li><span>4</span><div><strong>Publicação</strong><p>Site no ar com link profissional, pronto para bio do Instagram e compartilhamento.</p></div></li>
+              <li><span>5</span><div><strong>Evolução diária</strong><p>Melhorias contínuas: novos projetos, ajustes e conteúdo — como este portfólio, atualizado todos os dias.</p></div></li>
+            </ol>
+          </div>
+        </section>
+
+        <section className="secao" id="stack">
+          <div className="wrap">
+            <p className="eyebrow">Stack e ferramentas</p>
+            <h2>O que uso nos projetos</h2>
+            <p className="lead">Só o que os projetos publicados mostram na prática:</p>
+            <div className="stack-grid">
+              {[
+                ['React','react','Interfaces rápidas e componentizadas'],
+                ['Vite','vite','Build moderno e leve'],
+                ['JavaScript','javascript','A linguagem dos projetos'],
+                ['HTML5','html5','Estrutura semântica'],
+                ['CSS','css','Layout responsivo e motion'],
+                ['Git','git','Versionamento em commits lógicos'],
+                ['GitHub','github','Código público e organizado'],
+                ['Vercel','vercel','Deploy contínuo a cada aprovação'],
+                ['WhatsApp','whatsapp','Canal direto de reserva'],
+              ].map(([nome,icone,desc])=>(
+                <div className="stack-card" key={nome}>
+                  <img src={`/icons/${icone}.svg`} alt={`Ícone oficial ${nome}`} loading="lazy" />
+                  <strong>{nome}</strong>
+                  <span>{desc}</span>
+                </div>
+              ))}
+            </div>
+            <p className="lead stack-nota">Imagens em WebP e performance em todos os sites publicados.</p>
+          </div>
+        </section>
+
+        <section className="sobre" id="sobre">
+          <div className="wrap sobre-grid">
+            <figure className="foto-sobre">
+              <img src="/images/italo-trabalhando.webp" alt="Ítalo Sérgio trabalhando com notebook e monitor com código" loading="lazy" />
+            </figure>
+            <div>
+              <p className="eyebrow">Sobre</p>
+              <h2>Turismo e tecnologia, no mesmo elo</h2>
+              <p className="lead">
+                Sou programador e trabalho com turismo em Barreirinhas — desenvolvo produtos web próprios e sites para negócios do setor. Meu foco é
+                organizar o setor: disponibilidade em tempo real, sites profissionais para negócios
+                locais e contato direto pelo WhatsApp, sem fricção para quem vende nem para quem viaja.
+              </p>
+            </div>
+            <ul className="servicos">
+              <li><strong>Plataformas para turismo</strong><span>Produtos como o EloTuri, ligando agências e hospedagens.</span></li>
+              <li><strong>Sites para negócios locais</strong><span>Pousadas, restaurantes, agências e passeios com presença profissional.</span></li>
+              <li><strong>Reserva pelo WhatsApp</strong><span>Botões e fluxos que levam o cliente direto à conversa.</span></li>
+            </ul>
+          </div>
+        </section>
+
+
+        <section className="secao" id="trajetoria">
+          <div className="wrap">
+            <p className="eyebrow">Trajetória</p>
+            <h2>Construindo em público, todos os dias</h2>
+            <div className="timeline">
+              <div className="tl-item"><span className="tl-quando">Produto</span><div><strong>EloTuri</strong><p>Plataforma que conecta agências e hospedagens dos Lençóis, com disponibilidade em tempo real e contato direto pelo WhatsApp.</p></div></div>
+              <div className="tl-item"><span className="tl-quando">Dez/2026</span><div><strong>Sites de turismo todos os dias</strong><p>Rotina diária de sites fictícios — restaurante, passeios, agência e transfers — para evoluir técnica e repertório.</p></div></div>
+              <div className="tl-item"><span className="tl-quando">Dez/2026</span><div><strong>Prospecção em Barreirinhas</strong><p>Sites personalizados para negócios locais sem site ou com site fraco, usando logo e fotos reais das empresas.</p></div></div>
+              <div className="tl-item"><span className="tl-quando">Agora</span><div><strong>Portfólio V3</strong><p>Este portfólio, focado em tecnologia para turismo e atualizado a cada novo projeto publicado.</p></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="secao alt" id="faq">
+          <div className="wrap">
+            <p className="eyebrow">Dúvidas frequentes</p>
+            <h2>Quer um site para o seu negócio?</h2>
+            <div className="faq">
+              <details><summary>Quanto tempo leva para o site ficar pronto?</summary><p>Você recebe um protótipo funcionando para aprovar antes da publicação. O prazo final depende do tamanho do site e da velocidade das suas aprovações — combinamos tudo no WhatsApp antes de começar.</p></details>
+              <details><summary>O que preciso enviar?</summary><p>Logo, fotos do negócio, informações dos serviços (passeios, quartos, cardápio) e o WhatsApp de reserva. Se ainda não tiver tudo, a gente monta com o que existe e evolui depois.</p></details>
+              <details><summary>Preciso de domínio próprio?</summary><p>Não para começar: o site já nasce com link profissional para a bio e compartilhamento. Se quiser domínio próprio (seunegocio.com.br), configuro para você.</p></details>
+              <details><summary>E depois de publicado, tem manutenção?</summary><p>Sim — ajustes de texto, fotos, preços e novas seções podem ser feitos continuamente. A ideia é o site evoluir junto com o negócio, não ficar parado.</p></details>
+              <details><summary>Como funcionam as reservas pelo site?</summary><p>Os botões levam o cliente direto para o seu WhatsApp, já com a mensagem pronta. Você atende e fecha a reserva do jeito que já trabalha hoje.</p></details>
+            </div>
+          </div>
+        </section>
+
+        <section className="contato" id="contato">
+          <div className="wrap">
+            <h2>Seu negócio merece um site à altura dos Lençóis.</h2>
+            <p className="lead">Chama no WhatsApp, conta como seu negócio vende hoje e eu te mostro um protótipo. Sem compromisso.</p>
+            <div className="hero-cta">
+              <a className="btn btn-ciano btn-big" href={contato.whatsapp} target="_blank" rel="noreferrer">
+                WhatsApp {contato.whatsappNumero}
+              </a>
+              <a className="btn btn-ghost btn-big" href={contato.instagram} target="_blank" rel="noreferrer">
+                Instagram {contato.instagramHandle}
+              </a>
+              <a className="btn btn-ghost btn-big" href={contato.github} target="_blank" rel="noreferrer">
+                GitHub {contato.githubHandle}
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="wrap footer-base">
+          <p className="footer-brand"><img className="footer-logo" src="/images/logo-is-dev.webp" alt="Logo IS DEV" /> © Ítalo Sérgio · IS DEV — Barreirinhas, Maranhão</p>
+          <p>Portfólio V3 · atualizado diariamente</p>
+        </div>
+      </footer>
+
+      <a
+        className="float-whats"
+        href={contato.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`WhatsApp ${contato.whatsappNumero}`}
+        title={`WhatsApp ${contato.whatsappNumero}`}
+      >
+        <WhatsIcon />
+      </a>
+    </>
+  );
+}
