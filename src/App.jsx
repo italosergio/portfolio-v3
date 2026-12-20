@@ -115,6 +115,7 @@ export default function App() {
               <article className="mini-card"><h3>Presença digital completa</h3><p>Agências, pousadas, restaurantes e passeios com link profissional para a bio do Instagram e para parceiros.</p></article>
               <article className="mini-card"><h3>Automação e organização</h3><p>Fluxos que organizam a operação: pedidos e reservas chegando estruturados no WhatsApp, sem retrabalho.</p></article>
               <article className="mini-card"><h3>Social media</h3><p>É cuidar das redes sociais do seu negócio por você: planejar o que postar, criar as artes e os textos e manter o Instagram sempre ativo, para o cliente lembrar de você e confiar antes de reservar.</p></article>
+              <article className="mini-card"><h3>Sistemas de gerenciamento (CMS)</h3><p>É um painel simples para você mesmo atualizar seu site sem precisar de programador: trocar fotos, preços, cardápio, quartos e textos em poucos cliques, direto do celular ou do computador.</p></article>
               <article className="mini-card"><h3>Tráfego pago</h3><p>É anunciar na internet pagando para aparecer para as pessoas certas: seu passeio, pousada ou restaurante mostrado no Instagram e no Google para quem está procurando viajar, trazendo clientes novos direto pro seu WhatsApp.</p></article>
             </div>
           </div>
