@@ -126,7 +126,7 @@ export default function App() {
             </div>
             <div className="cards">
               {visiveis.map((p) => (
-                <article className="card" key={p.nome}>
+                <a className="card card-link" key={p.nome} href={p.url} target="_blank" rel="noreferrer" aria-label={`Visitar site ${p.nome}`}>
                   <img className={p.logo ? "card-logo" : ""} src={p.imagem} alt={p.logo ? `Logo ${p.nome}` : p.nome} loading="lazy" />
                   <div className="corpo">
                     <span className={`chip ${p.categoria}`}>{p.rotulo}</span>
@@ -135,11 +135,9 @@ export default function App() {
                     <div className="tags">
                       {p.tags.map((t) => <span key={t} className="chip suave">{t}</span>)}
                     </div>
-                    <a className="visitar" href={p.url} target="_blank" rel="noreferrer">
-                      Visitar site →
-                    </a>
+<span className="visitar">Visitar site →</span>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
           </div>
