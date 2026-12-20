@@ -1,0 +1,69 @@
+// Fonte única dos projetos do portfólio.
+// Para adicionar o projeto do dia: copie um bloco, ajuste os campos e salve.
+// categoria: 'produto' | 'cliente' | 'conceito'
+export const contato = {
+  whatsapp: 'https://wa.me/5588994693031',
+  whatsappNumero: '(88) 99469-3031',
+  instagram: 'https://www.instagram.com/italosergio/',
+  instagramHandle: '@italosergio',
+  github: 'https://github.com/italosergio',
+  githubHandle: 'italosergio',
+};
+
+export const produtoPrincipal = {
+  nome: 'EloTuri',
+  slogan: 'Agências e hospedagens conectadas pelo mesmo elo',
+  descricao:
+    'Plataforma B2B de turismo de Barreirinhas e dos Lençóis Maranhenses: hospedagens atualizam a disponibilidade em tempo real, agências consultam e filtram, e o contato acontece direto pelo WhatsApp.',
+  url: 'https://eloturi.vercel.app',
+  imagem: '/images/eloturi-logo.webp',
+  tags: ['Plataforma B2B', 'Disponibilidade em tempo real', 'Barreirinhas · Lençóis'],
+};
+
+export const projetos = [
+  {
+    nome: 'Vibe Trip Dakar',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    descricao: 'Site de apresentação para passeios de quadriciclo nos Lençóis, com logo e fotos reais da empresa e reserva pelo WhatsApp.',
+    url: 'https://vibe-trip-dakar.vercel.app',
+    imagem: '/images/vibe-trip-dakar.webp',
+    tags: ['Passeios', 'Quadriciclos'],
+  },
+  {
+    nome: 'O Jacaré Pub',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    descricao: 'Site portfólio para restaurante e bar na Beira Rio, em Barreirinhas, em duas versões: Clássica e Premium.',
+    url: 'https://o-jacare-pub.vercel.app',
+    imagem: '/images/o-jacare-pub.webp',
+    tags: ['Restaurante', 'Beira Rio'],
+  },
+  {
+    nome: 'Areia Serena Viagens',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício',
+    descricao: 'Agência fictícia dos Lençóis com seis roteiros e montador de roteiro interativo que envia a sugestão ao WhatsApp.',
+    url: 'https://areia-serena-viagens.vercel.app',
+    imagem: '/images/areia-serena.webp',
+    tags: ['Agência', 'Roteiros'],
+  },
+  {
+    nome: 'Mesa de Areia',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício',
+    descricao: 'Restaurante fictício de cozinha regional nos Lençóis, com cardápio, galeria e reserva pelo WhatsApp.',
+    url: 'https://mesa-de-areia.vercel.app',
+    imagem: '/images/mesa-de-areia.webp',
+    tags: ['Restaurante', 'Cozinha regional'],
+  },
+  {
+    nome: 'Home Duna',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício',
+    descricao: 'Pousada fictícia cinematográfica nos Lençóis — estudo de site profissional com hero imersivo e reserva guiada.',
+    url: 'https://home-duna.vercel.app',
+    imagem: '/images/home-duna.webp',
+    tags: ['Hospedagem', 'Cinematográfico'],
+  },
+];
