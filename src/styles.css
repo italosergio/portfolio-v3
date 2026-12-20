@@ -125,3 +125,6 @@ h3{margin:.5rem 0 .3rem;font-size:1.35rem}
 .stack-card strong{font-size:1.02rem}
 .stack-card span{color:var(--suave);font-size:.86rem;line-height:1.4}
 .stack-nota{margin-top:20px}
+
+.btn-header{padding:8px 16px!important;font-size:.88rem!important;border-radius:999px;white-space:nowrap}
+@media(max-width:640px){.btn-header{padding:7px 12px!important;font-size:.8rem!important}}

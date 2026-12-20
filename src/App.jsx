@@ -36,7 +36,7 @@ export default function App() {
           <a href="#processo">Processo</a>
           <a href="#sobre">Sobre</a>
           <a href="#faq">FAQ</a>
-          <a className="btn btn-ciano" href={contato.whatsapp} target="_blank" rel="noreferrer">
+          <a className="btn btn-ciano btn-header" href={contato.whatsapp} target="_blank" rel="noreferrer">
             Falar no WhatsApp
           </a>
         </nav>
