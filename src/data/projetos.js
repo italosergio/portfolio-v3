@@ -27,8 +27,7 @@ export const projetos = [
     rotulo: 'Prospecção · cliente real',
     descricao: 'Site de apresentação para passeios de quadriciclo nos Lençóis, com logo e fotos reais da empresa e reserva pelo WhatsApp.',
     url: 'https://vibe-trip-dakar.vercel.app',
-    imagem: '/images/logo-vibetripdakar-wide.webp',
-    logo: true,
+    imagem: '/images/capa-vibe-trip-dakar-hero.webp',
     tags: ['Passeios', 'Quadriciclos'],
   },
   {
