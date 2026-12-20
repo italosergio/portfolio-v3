@@ -116,6 +116,7 @@ export default function App() {
               <article className="mini-card"><h3>Automação e organização</h3><p>Fluxos que organizam a operação: pedidos e reservas chegando estruturados no WhatsApp, sem retrabalho.</p></article>
               <article className="mini-card"><h3>Social media</h3><p>É cuidar das redes sociais do seu negócio por você: planejar o que postar, criar as artes e os textos e manter o Instagram sempre ativo, para o cliente lembrar de você e confiar antes de reservar.</p></article>
               <article className="mini-card"><h3>Sistemas de gerenciamento (CMS)</h3><p>É um painel simples para você mesmo atualizar seu site sem precisar de programador: trocar fotos, preços, cardápio, quartos e textos em poucos cliques, direto do celular ou do computador.</p></article>
+              <article className="mini-card"><h3>Agente de WhatsApp</h3><p>É um atendente virtual inteligente no seu WhatsApp: responde clientes na hora, tira dúvidas, mostra passeios, quartos e cardápio e já deixa a reserva encaminhada — mesmo fora do horário comercial.</p></article>
               <article className="mini-card"><h3>Tráfego pago</h3><p>É anunciar na internet pagando para aparecer para as pessoas certas: seu passeio, pousada ou restaurante mostrado no Instagram e no Google para quem está procurando viajar, trazendo clientes novos direto pro seu WhatsApp.</p></article>
             </div>
           </div>
