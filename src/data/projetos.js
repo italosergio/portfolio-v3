@@ -16,7 +16,7 @@ export const produtoPrincipal = {
   descricao:
     'Plataforma B2B de turismo de Barreirinhas e dos Lençóis Maranhenses: hospedagens atualizam a disponibilidade em tempo real, agências consultam e filtram, e o contato acontece direto pelo WhatsApp.',
   url: 'https://eloturi.vercel.app',
-  imagem: '/images/eloturi-logo.webp',
+  imagem: '/images/eloturi-logo-transparente.webp',
   tags: ['Plataforma B2B', 'Disponibilidade em tempo real', 'Barreirinhas · Lençóis'],
 };
 
@@ -27,7 +27,8 @@ export const projetos = [
     rotulo: 'Prospecção · cliente real',
     descricao: 'Site de apresentação para passeios de quadriciclo nos Lençóis, com logo e fotos reais da empresa e reserva pelo WhatsApp.',
     url: 'https://vibe-trip-dakar.vercel.app',
-    imagem: '/images/vibe-trip-dakar.webp',
+    imagem: '/images/logo-vibetripdakar-wide.webp',
+    logo: true,
     tags: ['Passeios', 'Quadriciclos'],
   },
   {

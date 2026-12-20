@@ -127,7 +127,7 @@ export default function App() {
             <div className="cards">
               {visiveis.map((p) => (
                 <article className="card" key={p.nome}>
-                  <img src={p.imagem} alt={p.nome} loading="lazy" />
+                  <img className={p.logo ? "card-logo" : ""} src={p.imagem} alt={p.logo ? `Logo ${p.nome}` : p.nome} loading="lazy" />
                   <div className="corpo">
                     <span className={`chip ${p.categoria}`}>{p.rotulo}</span>
                     <h3>{p.nome}</h3>

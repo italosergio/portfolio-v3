@@ -137,3 +137,7 @@ h3{margin:.5rem 0 .3rem;font-size:1.35rem}
 .foto-hero img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:top;display:block}
 .foto-hero figcaption{padding:14px 18px;display:flex;flex-direction:column;gap:2px;background:rgba(4,18,46,.92)}
 .foto-hero figcaption span{color:var(--suave);font-size:.88rem}
+
+.produto-logo{background:radial-gradient(420px 300px at 50% 40%,rgba(34,211,238,.16),transparent 70%),var(--navy-3);border:1px solid var(--linha);padding:28px}
+.produto-logo img{max-height:340px;width:100%;object-fit:contain}
+.card img.card-logo{object-fit:contain;background:#050505;padding:18px;aspect-ratio:16/10}
