@@ -195,3 +195,16 @@ h3{margin:.5rem 0 .3rem;font-size:1.35rem}
 .btn-tech:active{transform:scale(.97)}
 .card{transition:transform .25s,border-color .25s,box-shadow .25s}
 .card:hover{box-shadow:0 22px 48px rgba(0,0,0,.42)}
+
+.servicos{position:relative;background:radial-gradient(760px 420px at 88% 8%,rgba(34,211,238,.14),transparent 60%),radial-gradient(640px 380px at 6% 92%,rgba(217,164,65,.1),transparent 60%),var(--navy)}
+.servicos h2{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.08}
+.servicos h2 span{color:var(--ciano)}
+.servicos .grade-4{grid-template-columns:repeat(4,1fr)}
+.mini-card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(148,184,255,.24);border-radius:20px;padding:30px 24px 26px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.mini-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--ciano),#0d9488,var(--dourado));opacity:.85}
+.mini-card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.65);box-shadow:0 22px 48px rgba(0,0,0,.42)}
+.servico-num{display:block;font-size:2rem;font-weight:900;color:transparent;-webkit-text-stroke:1.5px rgba(34,211,238,.75);line-height:1;margin-bottom:16px}
+.mini-card h3{color:var(--texto);font-size:1.22rem;margin-bottom:10px}
+.mini-card p{line-height:1.65}
+@media(max-width:980px){.servicos .grade-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.servicos .grade-4{grid-template-columns:1fr}}

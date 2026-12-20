@@ -104,20 +104,20 @@ export default function App() {
         </section>
 
 
-        <section className="secao" id="servicos">
+        <section className="secao servicos" id="servicos">
           <div className="wrap">
             <p className="eyebrow">O que eu faço</p>
-            <h2>Serviços para o turismo vender melhor</h2>
+            <h2>Serviços para o turismo<br /><span>vender melhor</span></h2>
             <p className="lead">Tecnologia pensada para quem vive do turismo nos Lençóis — sem complicar a operação de quem atende.</p>
             <div className="grade-4">
-              <article className="mini-card"><h3>Sites para turismo</h3><p>Sites profissionais e rápidos para apresentar seu negócio, seus passeios, quartos ou cardápio — com botão direto para reserva.</p></article>
-              <article className="mini-card"><h3>Plataformas e produtos digitais</h3><p>Produtos como o EloTuri: disponibilidade em tempo real, busca com filtros e contato direto entre empresas do setor.</p></article>
-              <article className="mini-card"><h3>Presença digital completa</h3><p>Agências, pousadas, restaurantes e passeios com link profissional para a bio do Instagram e para parceiros.</p></article>
-              <article className="mini-card"><h3>Automação e organização</h3><p>Fluxos que organizam a operação: pedidos e reservas chegando estruturados no WhatsApp, sem retrabalho.</p></article>
-              <article className="mini-card"><h3>Social media</h3><p>É cuidar das redes sociais do seu negócio por você: planejar o que postar, criar as artes e os textos e manter o Instagram sempre ativo, para o cliente lembrar de você e confiar antes de reservar.</p></article>
-              <article className="mini-card"><h3>Sistemas de gerenciamento (CMS)</h3><p>É um painel simples para você mesmo atualizar seu site sem precisar de programador: trocar fotos, preços, cardápio, quartos e textos em poucos cliques, direto do celular ou do computador.</p></article>
-              <article className="mini-card"><h3>Agente de WhatsApp</h3><p>É um atendente virtual inteligente no seu WhatsApp: responde clientes na hora, tira dúvidas, mostra passeios, quartos e cardápio e já deixa a reserva encaminhada — mesmo fora do horário comercial.</p></article>
-              <article className="mini-card"><h3>Tráfego pago</h3><p>É anunciar na internet pagando para aparecer para as pessoas certas: seu passeio, pousada ou restaurante mostrado no Instagram e no Google para quem está procurando viajar, trazendo clientes novos direto pro seu WhatsApp.</p></article>
+              <article className="mini-card"><span className="servico-num">01</span><h3>Sites para turismo</h3><p>Sites profissionais e rápidos para apresentar seu negócio, seus passeios, quartos ou cardápio — com botão direto para reserva.</p></article>
+              <article className="mini-card"><span className="servico-num">02</span><h3>Plataformas e produtos digitais</h3><p>Produtos como o EloTuri: disponibilidade em tempo real, busca com filtros e contato direto entre empresas do setor.</p></article>
+              <article className="mini-card"><span className="servico-num">03</span><h3>Presença digital completa</h3><p>Agências, pousadas, restaurantes e passeios com link profissional para a bio do Instagram e para parceiros.</p></article>
+              <article className="mini-card"><span className="servico-num">04</span><h3>Automação e organização</h3><p>Fluxos que organizam a operação: pedidos e reservas chegando estruturados no WhatsApp, sem retrabalho.</p></article>
+              <article className="mini-card"><span className="servico-num">05</span><h3>Social media</h3><p>É cuidar das redes sociais do seu negócio por você: planejar o que postar, criar as artes e os textos e manter o Instagram sempre ativo, para o cliente lembrar de você e confiar antes de reservar.</p></article>
+              <article className="mini-card"><span className="servico-num">06</span><h3>Sistemas de gerenciamento (CMS)</h3><p>É um painel simples para você mesmo atualizar seu site sem precisar de programador: trocar fotos, preços, cardápio, quartos e textos em poucos cliques, direto do celular ou do computador.</p></article>
+              <article className="mini-card"><span className="servico-num">07</span><h3>Agente de WhatsApp</h3><p>É um atendente virtual inteligente no seu WhatsApp: responde clientes na hora, tira dúvidas, mostra passeios, quartos e cardápio e já deixa a reserva encaminhada — mesmo fora do horário comercial.</p></article>
+              <article className="mini-card"><span className="servico-num">08</span><h3>Tráfego pago</h3><p>É anunciar na internet pagando para aparecer para as pessoas certas: seu passeio, pousada ou restaurante mostrado no Instagram e no Google para quem está procurando viajar, trazendo clientes novos direto pro seu WhatsApp.</p></article>
             </div>
           </div>
         </section>
