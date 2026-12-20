@@ -249,18 +249,25 @@ export default function App() {
         </section>
 
         <section className="contato" id="contato">
-          <div className="wrap">
-            <h2>Seu negócio merece um site à altura dos Lençóis.</h2>
+          <div className="wrap contato-inner">
+            <p className="eyebrow">Vamos construir?</p>
+            <h2>Seu negócio merece um site<br />à altura dos <span>Lençóis</span>.</h2>
             <p className="lead">Chama no WhatsApp, conta como seu negócio vende hoje e eu te mostro um protótipo. Sem compromisso.</p>
-            <div className="hero-cta">
-              <a className="btn btn-ciano btn-big" href={contato.whatsapp} target="_blank" rel="noreferrer">
-                WhatsApp {contato.whatsappNumero}
+            <div className="contato-botoes">
+              <a className="btn-tech btn-tech-principal" href={contato.whatsapp} target="_blank" rel="noreferrer">
+                <img src="/icons/whatsapp.svg" alt="" />
+                <span><small>Chamar agora</small>WhatsApp {contato.whatsappNumero}</span>
+                <i>→</i>
               </a>
-              <a className="btn btn-ghost btn-big" href={contato.instagram} target="_blank" rel="noreferrer">
-                Instagram {contato.instagramHandle}
+              <a className="btn-tech" href={contato.instagram} target="_blank" rel="noreferrer">
+                <span className="btn-tech-icone">@</span>
+                <span><small>Instagram</small>{contato.instagramHandle}</span>
+                <i>→</i>
               </a>
-              <a className="btn btn-ghost btn-big" href={contato.github} target="_blank" rel="noreferrer">
-                GitHub {contato.githubHandle}
+              <a className="btn-tech" href={contato.github} target="_blank" rel="noreferrer">
+                <img src="/icons/github.svg" alt="" />
+                <span><small>GitHub</small>{contato.githubHandle}</span>
+                <i>→</i>
               </a>
             </div>
           </div>
