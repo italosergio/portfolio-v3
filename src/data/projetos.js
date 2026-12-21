@@ -22,6 +22,15 @@ export const produtoPrincipal = {
 
 export const projetos = [
   {
+    nome: 'Rumo das Lagoas Transfers',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício',
+    descricao: 'Empresa fictícia de transfers nos Lençóis, com rotas, frota e cotação rápida pelo WhatsApp.',
+    url: 'https://rumo-das-lagoas-transfers.vercel.app',
+    imagem: 'https://rumo-das-lagoas-transfers.vercel.app/images/hero-dunas-lagoas.webp',
+    tags: ['Transfers', 'Cotação online'],
+  },
+  {
     nome: 'Vibe Trip Dakar',
     categoria: 'cliente',
     rotulo: 'Prospecção · cliente real',
