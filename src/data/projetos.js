@@ -74,7 +74,7 @@ export const projetos = [
     rotulo: 'Conceito fictício',
     descricao: 'Empresa fictícia de transfers nos Lençóis, com rotas, frota e cotação rápida pelo WhatsApp.',
     url: 'https://rumo-das-lagoas-transfers.vercel.app',
-    imagem: 'https://rumo-das-lagoas-transfers.vercel.app/images/hero-dunas-lagoas.webp',
+    imagem: '/images/capa-rumo-das-lagoas-hero.webp',
     tags: ['Transfers', 'Cotação online'],
   },
   {
