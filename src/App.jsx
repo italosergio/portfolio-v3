@@ -7,6 +7,22 @@ const filtros = [
   ['conceito', 'Conceitos'],
 ];
 
+// Grade de projetos da home (Ítalo, 21/12/2026): web/desktop mostra 6 de
+// início e expande de 6 em 6; mobile (até 900px, quando a grade cai para
+// 2 colunas) mostra 4 e expande de 4 em 4.
+function usePassoProjetos() {
+  const [passo, setPasso] = useState(
+    () => (window.matchMedia('(max-width: 900px)').matches ? 4 : 6),
+  );
+  useEffect(() => {
+    const consulta = window.matchMedia('(max-width: 900px)');
+    const aoMudar = (evento) => setPasso(evento.matches ? 4 : 6);
+    consulta.addEventListener('change', aoMudar);
+    return () => consulta.removeEventListener('change', aoMudar);
+  }, []);
+  return passo;
+}
+
 function WhatsIcon() {
   return (
     <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true">
@@ -74,7 +90,8 @@ function PaginaProjetos() {
 
 export default function App() {
   const [filtro, setFiltro] = useState('todos');
-  const [quantidade, setQuantidade] = useState(4);
+  const passo = usePassoProjetos();
+  const [paginas, setPaginas] = useState(1);
   const [pagina, setPagina] = useState(() => (window.location.hash === '#/projetos' ? 'projetos' : 'home'));
   useEffect(() => {
     const aoMudarHash = () => {
@@ -85,6 +102,9 @@ export default function App() {
     return () => window.removeEventListener('hashchange', aoMudarHash);
   }, []);
   const filtrados = projetos.filter((p) => filtro === 'todos' || p.categoria === filtro);
+  // Quantidade derivada de passo × páginas: redimensionar a janela troca o
+  // passo (6 web / 4 mobile) sem quebrar a contagem.
+  const quantidade = passo * paginas;
   const visiveis = filtrados.slice(0, quantidade);
   const temMais = filtrados.length > quantidade;
 
@@ -204,7 +224,7 @@ export default function App() {
                 <button
                   key={id}
                   className={filtro === id ? 'filtro ativo' : 'filtro'}
-                  onClick={() => { setFiltro(id); setQuantidade(4); }}
+                  onClick={() => { setFiltro(id); setPaginas(1); }}
                 >
                   {rotulo}
                 </button>
@@ -218,7 +238,7 @@ export default function App() {
                 <button
                   type="button"
                   className="btn btn-ghost btn-big"
-                  onClick={() => setQuantidade((q) => q + 4)}
+                  onClick={() => setPaginas((p) => p + 1)}
                 >
                   Ver mais projetos ↓
                 </button>
