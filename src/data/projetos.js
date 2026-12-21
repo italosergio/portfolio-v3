@@ -97,4 +97,14 @@ export const projetos = [
     imagem: '/images/capa-pousada-lins-hero.webp',
     tags: ['Hospedagem', 'Barreirinhas'],
   },
+  {
+    nome: 'Lins Eco Lençóis',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    descricao: 'Site para a agência de passeios e transfers do grupo da Pousada Lins, com logo real, passeios nos Lençóis e reserva direta pelo WhatsApp.',
+    url: 'https://lins-eco-lencois.vercel.app',
+    github: 'https://github.com/italosergio/lins-eco-lencois',
+    imagem: '/images/capa-lins-eco-lencois-hero.webp',
+    tags: ['Agência', 'Passeios e transfers'],
+  },
 ];
