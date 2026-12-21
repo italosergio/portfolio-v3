@@ -1,5 +1,7 @@
 // Fonte única dos projetos do portfólio.
-// Para adicionar o projeto do dia: copie um bloco, ajuste os campos e salve.
+// REGRA (Ítalo, 21/12/2026): projeto novo entra sempre no FIM da lista,
+// nunca no topo — a ordem é cronológica, dos mais antigos aos mais novos.
+// Para adicionar o projeto do dia: copie um bloco, ajuste os campos e cole no fim.
 // categoria: 'produto' | 'cliente' | 'conceito'
 export const contato = {
   whatsapp: 'https://wa.me/5588994693031',
@@ -21,35 +23,6 @@ export const produtoPrincipal = {
 };
 
 export const projetos = [
-  {
-    nome: 'Pousada Lins',
-    categoria: 'cliente',
-    rotulo: 'Prospecção · cliente real',
-    descricao: 'Site para pousada tradicional no centro de Barreirinhas, com logo e fotos reais, imagens em alta definição e reserva direta pelo WhatsApp.',
-    url: 'https://pousada-lins.vercel.app',
-    github: 'https://github.com/italosergio/pousada-lins',
-    imagem: '/images/capa-pousada-lins-hero.webp',
-    tags: ['Hospedagem', 'Barreirinhas'],
-  },
-  {
-    nome: 'Danceliz Adventure',
-    categoria: 'cliente',
-    rotulo: 'Prospecção · cliente real',
-    descricao: 'Site para agência de turismo de Barreirinhas com passeios nos Lençóis, logo real da empresa e reserva direta pelo WhatsApp.',
-    url: 'https://danceliz-adventure.vercel.app',
-    github: 'https://github.com/italosergio/danceliz-adventure',
-    imagem: '/images/capa-danceliz-hero.webp',
-    tags: ['Agência', 'Passeios'],
-  },
-  {
-    nome: 'Rumo das Lagoas Transfers',
-    categoria: 'conceito',
-    rotulo: 'Conceito fictício',
-    descricao: 'Empresa fictícia de transfers nos Lençóis, com rotas, frota e cotação rápida pelo WhatsApp.',
-    url: 'https://rumo-das-lagoas-transfers.vercel.app',
-    imagem: 'https://rumo-das-lagoas-transfers.vercel.app/images/hero-dunas-lagoas.webp',
-    tags: ['Transfers', 'Cotação online'],
-  },
   {
     nome: 'Vibe Trip Dakar',
     categoria: 'cliente',
@@ -94,5 +67,34 @@ export const projetos = [
     url: 'https://home-duna.vercel.app',
     imagem: '/images/capa-home-duna-hero.webp',
     tags: ['Hospedagem', 'Cinematográfico'],
+  },
+  {
+    nome: 'Rumo das Lagoas Transfers',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício',
+    descricao: 'Empresa fictícia de transfers nos Lençóis, com rotas, frota e cotação rápida pelo WhatsApp.',
+    url: 'https://rumo-das-lagoas-transfers.vercel.app',
+    imagem: 'https://rumo-das-lagoas-transfers.vercel.app/images/hero-dunas-lagoas.webp',
+    tags: ['Transfers', 'Cotação online'],
+  },
+  {
+    nome: 'Danceliz Adventure',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    descricao: 'Site para agência de turismo de Barreirinhas com passeios nos Lençóis, logo real da empresa e reserva direta pelo WhatsApp.',
+    url: 'https://danceliz-adventure.vercel.app',
+    github: 'https://github.com/italosergio/danceliz-adventure',
+    imagem: '/images/capa-danceliz-hero.webp',
+    tags: ['Agência', 'Passeios'],
+  },
+  {
+    nome: 'Pousada Lins',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    descricao: 'Site para pousada tradicional no centro de Barreirinhas, com logo e fotos reais, imagens em alta definição e reserva direta pelo WhatsApp.',
+    url: 'https://pousada-lins.vercel.app',
+    github: 'https://github.com/italosergio/pousada-lins',
+    imagem: '/images/capa-pousada-lins-hero.webp',
+    tags: ['Hospedagem', 'Barreirinhas'],
   },
 ];

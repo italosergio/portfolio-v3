@@ -74,6 +74,7 @@ function PaginaProjetos() {
 
 export default function App() {
   const [filtro, setFiltro] = useState('todos');
+  const [quantidade, setQuantidade] = useState(4);
   const [pagina, setPagina] = useState(() => (window.location.hash === '#/projetos' ? 'projetos' : 'home'));
   useEffect(() => {
     const aoMudarHash = () => {
@@ -83,8 +84,9 @@ export default function App() {
     window.addEventListener('hashchange', aoMudarHash);
     return () => window.removeEventListener('hashchange', aoMudarHash);
   }, []);
-  const selecao = projetos.slice(0, 6);
-  const visiveis = selecao.filter((p) => filtro === 'todos' || p.categoria === filtro);
+  const filtrados = projetos.filter((p) => filtro === 'todos' || p.categoria === filtro);
+  const visiveis = filtrados.slice(0, quantidade);
+  const temMais = filtrados.length > quantidade;
 
   return (
     <>
@@ -202,7 +204,7 @@ export default function App() {
                 <button
                   key={id}
                   className={filtro === id ? 'filtro ativo' : 'filtro'}
-                  onClick={() => setFiltro(id)}
+                  onClick={() => { setFiltro(id); setQuantidade(4); }}
                 >
                   {rotulo}
                 </button>
@@ -212,6 +214,15 @@ export default function App() {
               {visiveis.map((p) => <CardProjeto key={p.nome} p={p} />)}
             </div>
             <div className="ver-todos">
+              {temMais && (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-big"
+                  onClick={() => setQuantidade((q) => q + 4)}
+                >
+                  Ver mais projetos ↓
+                </button>
+              )}
               <a className="btn btn-ciano btn-big" href="#/projetos">Ver todos os projetos →</a>
             </div>
           </div>
