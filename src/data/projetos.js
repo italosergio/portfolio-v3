@@ -107,4 +107,13 @@ export const projetos = [
     imagem: '/images/capa-lins-eco-lencois-hero.webp',
     tags: ['Agência', 'Passeios e transfers'],
   },
+  {
+    nome: 'Pousada Chico Santos',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    descricao: 'Site para pousada familiar no bairro Cruzeiro, em Barreirinhas, com fotos reais da fachada e dos quartos e reserva direta pelo WhatsApp.',
+    url: 'https://pousada-chico-santos.vercel.app',
+    imagem: '/images/capa-pousada-chico-santos-hero.webp',
+    tags: ['Hospedagem', 'Barreirinhas'],
+  },
 ];
