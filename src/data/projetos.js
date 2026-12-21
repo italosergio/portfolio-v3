@@ -22,6 +22,16 @@ export const produtoPrincipal = {
 
 export const projetos = [
   {
+    nome: 'Pousada Lins',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    descricao: 'Site para pousada tradicional no centro de Barreirinhas, com logo e fotos reais, imagens em alta definição e reserva direta pelo WhatsApp.',
+    url: 'https://pousada-lins.vercel.app',
+    github: 'https://github.com/italosergio/pousada-lins',
+    imagem: '/images/capa-pousada-lins-hero.webp',
+    tags: ['Hospedagem', 'Barreirinhas'],
+  },
+  {
     nome: 'Danceliz Adventure',
     categoria: 'cliente',
     rotulo: 'Prospecção · cliente real',
