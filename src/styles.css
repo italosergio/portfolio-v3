@@ -221,3 +221,92 @@ button.btn{font:inherit;cursor:pointer}
 .pagina-projetos{padding-top:24px}
 .voltar{display:inline-block;margin-bottom:22px;color:var(--ciano);text-decoration:none;font-weight:700}
 .voltar:hover{text-decoration:underline}
+
+/* ===== Botões quadrados modernos (21/12/2026) =====
+   Linguagem única: retângulo de cantos retos com corte diagonal
+   no canto superior direito e inferior esquerdo, sombra dura
+   deslocada (tech/neo-brutalista) e varredura de luz no hover. */
+.btn,.btn-tech,.filtro{
+  border-radius:2px;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+  letter-spacing:.03em;
+}
+.btn{
+  padding:13px 26px;
+  font-weight:800;
+  filter:drop-shadow(5px 5px 0 rgba(34,211,238,.28));
+  transition:transform .16s ease,filter .16s ease,color .2s ease;
+}
+.btn::before{
+  background:linear-gradient(105deg,transparent 15%,rgba(255,255,255,.55) 50%,transparent 85%);
+  transform:translateX(-130%) skewX(-12deg);
+  transition:transform .55s ease;
+}
+.btn:hover{transform:translate(-2px,-2px);filter:drop-shadow(8px 8px 0 rgba(34,211,238,.4))}
+.btn:hover::before{transform:translateX(130%) skewX(-12deg)}
+.btn:active{transform:translate(3px,3px);filter:drop-shadow(0 0 0 rgba(34,211,238,0))}
+.btn:focus-visible,.btn-tech:focus-visible,.filtro:focus-visible{outline:2px solid var(--dourado);outline-offset:3px}
+.btn-ciano{background:linear-gradient(115deg,#22d3ee 0%,#0ea5c6 55%,#0d9488 100%);animation:none;box-shadow:none}
+.btn-dourado{background:linear-gradient(115deg,#f0c46a 0%,#d9a441 60%,#b9832e 100%);animation:none;box-shadow:none;filter:drop-shadow(5px 5px 0 rgba(217,164,65,.3))}
+.btn-dourado:hover{filter:drop-shadow(8px 8px 0 rgba(217,164,65,.45))}
+.btn-ghost{background:rgba(7,28,66,.55);border:1px solid rgba(34,211,238,.55);color:var(--texto);box-shadow:none}
+.btn-ghost::before{background:linear-gradient(115deg,var(--ciano),#0d9488);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.btn-ghost:hover{color:#03202b;border-color:var(--ciano);background:rgba(7,28,66,.55);box-shadow:none}
+.btn-ghost:hover::before{transform:scaleX(1)}
+.btn-ghost:active{color:#03202b}
+.btn-big{padding:16px 32px}
+.btn-header{padding:9px 18px!important;border-radius:2px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));filter:drop-shadow(3px 3px 0 rgba(34,211,238,.3))}
+.btn-header:hover{filter:drop-shadow(5px 5px 0 rgba(34,211,238,.45))}
+
+/* filtros: mesma geometria, corte menor */
+.filtro{
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  padding:10px 22px;font-weight:800;letter-spacing:.03em;
+  transition:transform .16s ease,background .25s ease,border-color .25s ease,color .2s ease,filter .16s ease;
+}
+.filtro:hover{transform:translate(-1px,-1px);border-color:rgba(34,211,238,.8);color:var(--ciano)}
+.filtro:active{transform:translate(2px,2px)}
+.filtro.ativo{background:linear-gradient(115deg,#22d3ee,#0d9488);color:#03202b;border-color:transparent;box-shadow:none;filter:drop-shadow(4px 4px 0 rgba(34,211,238,.3))}
+.filtro.ativo:hover{color:#03202b}
+
+/* botões de contato (vidro) */
+.btn-tech{
+  border-radius:2px;padding:18px 28px;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+  filter:drop-shadow(6px 6px 0 rgba(34,211,238,.18));
+  transition:transform .16s ease,filter .16s ease,border-color .2s ease,background .2s ease;
+}
+.btn-tech::before{background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.16) 50%,transparent 80%);transform:translateX(-130%) skewX(-12deg);transition:transform .55s ease}
+.btn-tech:hover{transform:translate(-2px,-2px);filter:drop-shadow(9px 9px 0 rgba(34,211,238,.32));border-color:rgba(34,211,238,.85)}
+.btn-tech:hover::before{transform:translateX(130%) skewX(-12deg)}
+.btn-tech:active{transform:translate(3px,3px) scale(1);filter:drop-shadow(0 0 0 rgba(34,211,238,0))}
+.btn-tech i{transition:transform .2s ease}
+.btn-tech:hover i{transform:translateX(5px)}
+.btn-tech-principal{box-shadow:none;border-color:rgba(34,211,238,.75)}
+
+/* links de ação secundários na mesma linguagem */
+.voltar{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 20px;margin-bottom:26px;
+  border:1px solid rgba(34,211,238,.55);background:rgba(7,28,66,.55);color:var(--texto);
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  transition:background .2s ease,color .2s ease,transform .16s ease;
+}
+.voltar:hover{background:var(--ciano);color:#03202b;text-decoration:none;transform:translate(-1px,-1px)}
+.visitar{
+  align-self:flex-start;padding:8px 16px;margin-top:10px;
+  border:1px solid rgba(34,211,238,.45);color:var(--ciano);
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+  transition:background .2s ease,color .2s ease;
+}
+.card:hover .visitar{background:var(--ciano);color:#03202b}
+.chip{border-radius:2px}
+
+@media(max-width:640px){
+  .btn-big{padding:15px 24px}
+  .hero-cta .btn,.ver-todos .btn{flex:1 1 auto;justify-content:center;text-align:center}
+  .contato-botoes .btn-tech{width:min(100%,380px)}
+  .btn-header{padding:8px 13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.btn-tech,.filtro,.btn::before,.btn-tech::before{transition:none}
+}
