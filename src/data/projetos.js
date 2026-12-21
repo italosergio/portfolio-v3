@@ -22,6 +22,16 @@ export const produtoPrincipal = {
 
 export const projetos = [
   {
+    nome: 'Danceliz Adventure',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    descricao: 'Site para agência de turismo de Barreirinhas com passeios nos Lençóis, logo real da empresa e reserva direta pelo WhatsApp.',
+    url: 'https://danceliz-adventure.vercel.app',
+    github: 'https://github.com/italosergio/danceliz-adventure',
+    imagem: '/images/capa-danceliz-hero.webp',
+    tags: ['Agência', 'Passeios'],
+  },
+  {
     nome: 'Rumo das Lagoas Transfers',
     categoria: 'conceito',
     rotulo: 'Conceito fictício',
