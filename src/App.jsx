@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { contato, produtoPrincipal, projetos } from './data/projetos.js';
 
 const filtros = [
@@ -15,9 +15,77 @@ function WhatsIcon() {
   );
 }
 
+
+function CardProjeto({ p }) {
+  return (
+    <a className="card card-link" href={p.url} target="_blank" rel="noreferrer" aria-label={`Visitar site ${p.nome}`}>
+      <img className={p.logo ? "card-logo" : ""} src={p.imagem} alt={p.logo ? `Logo ${p.nome}` : p.nome} loading="lazy" />
+      <div className="corpo">
+        <span className={`chip ${p.categoria}`}>{p.rotulo}</span>
+        <h3>{p.nome}</h3>
+        <p>{p.descricao}</p>
+        <div className="tags">
+          {p.tags.map((t) => <span key={t} className="chip suave">{t}</span>)}
+        </div>
+        <span className="visitar">Visitar site →</span>
+      </div>
+    </a>
+  );
+}
+
+function PaginaProjetos() {
+  const [filtro, setFiltro] = useState('todos');
+  const [pagina, setPagina] = useState(() => (window.location.hash === '#/projetos' ? 'projetos' : 'home'));
+  useEffect(() => {
+    const aoMudarHash = () => {
+      setPagina(window.location.hash === '#/projetos' ? 'projetos' : 'home');
+      if (window.location.hash === '#/projetos') window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', aoMudarHash);
+    return () => window.removeEventListener('hashchange', aoMudarHash);
+  }, []);
+  const selecao = projetos.slice(0, 6);
+  const visiveis = selecao.filter((p) => filtro === 'todos' || p.categoria === filtro);
+  return (
+    <main className="pagina-projetos">
+      <section className="projetos">
+        <div className="wrap">
+          <a className="voltar" href="#topo">← Voltar para a página inicial</a>
+          <p className="eyebrow">Portfólio completo</p>
+          <h2>Todos os projetos</h2>
+          <p className="lead">
+            {projetos.length} projetos publicados — clientes reais de prospecção e conceitos fictícios de turismo,
+            atualizados todos os dias.
+          </p>
+          <div className="filtros" role="tablist" aria-label="Filtrar projetos">
+            {filtros.map(([id, rotulo]) => (
+              <button key={id} className={filtro === id ? 'filtro ativo' : 'filtro'} onClick={() => setFiltro(id)}>
+                {rotulo}
+              </button>
+            ))}
+          </div>
+          <div className="cards">
+            {visiveis.map((p) => <CardProjeto key={p.nome} p={p} />)}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export default function App() {
   const [filtro, setFiltro] = useState('todos');
-  const visiveis = projetos.filter((p) => filtro === 'todos' || p.categoria === filtro);
+  const [pagina, setPagina] = useState(() => (window.location.hash === '#/projetos' ? 'projetos' : 'home'));
+  useEffect(() => {
+    const aoMudarHash = () => {
+      setPagina(window.location.hash === '#/projetos' ? 'projetos' : 'home');
+      if (window.location.hash === '#/projetos') window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', aoMudarHash);
+    return () => window.removeEventListener('hashchange', aoMudarHash);
+  }, []);
+  const selecao = projetos.slice(0, 6);
+  const visiveis = selecao.filter((p) => filtro === 'todos' || p.categoria === filtro);
 
   return (
     <>
@@ -32,7 +100,7 @@ export default function App() {
         <nav className="nav">
           <a href="#eloturi">EloTuri</a>
           <a href="#servicos">Serviços</a>
-          <a href="#projetos">Projetos</a>
+          <a href="#/projetos">Projetos</a>
           <a href="#processo">Processo</a>
           <a href="#sobre">Sobre</a>
           <a href="#faq">FAQ</a>
@@ -42,6 +110,7 @@ export default function App() {
         </nav>
       </header>
 
+      {pagina === 'projetos' ? <PaginaProjetos /> : (
       <main id="topo">
         <section className="hero">
           <div className="wrap hero-grid">
@@ -141,20 +210,10 @@ export default function App() {
               ))}
             </div>
             <div className="cards">
-              {visiveis.map((p) => (
-                <a className="card card-link" key={p.nome} href={p.url} target="_blank" rel="noreferrer" aria-label={`Visitar site ${p.nome}`}>
-                  <img className={p.logo ? "card-logo" : ""} src={p.imagem} alt={p.logo ? `Logo ${p.nome}` : p.nome} loading="lazy" />
-                  <div className="corpo">
-                    <span className={`chip ${p.categoria}`}>{p.rotulo}</span>
-                    <h3>{p.nome}</h3>
-                    <p>{p.descricao}</p>
-                    <div className="tags">
-                      {p.tags.map((t) => <span key={t} className="chip suave">{t}</span>)}
-                    </div>
-<span className="visitar">Visitar site →</span>
-                  </div>
-                </a>
-              ))}
+              {visiveis.map((p) => <CardProjeto key={p.nome} p={p} />)}
+            </div>
+            <div className="ver-todos">
+              <a className="btn btn-ciano btn-big" href="#/projetos">Ver todos os projetos →</a>
             </div>
           </div>
         </section>
@@ -277,6 +336,7 @@ export default function App() {
           </div>
         </section>
       </main>
+      )}
 
       <footer className="footer">
         <div className="wrap footer-base">

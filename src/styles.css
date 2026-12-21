@@ -216,3 +216,7 @@ h3{margin:.5rem 0 .3rem;font-size:1.35rem}
 .mini-card h3{font-size:1rem;margin-bottom:6px}
 .mini-card p{font-size:.82rem;line-height:1.5}
 }
+.ver-todos{display:flex;justify-content:center;margin-top:36px}
+.pagina-projetos{padding-top:24px}
+.voltar{display:inline-block;margin-bottom:22px;color:var(--ciano);text-decoration:none;font-weight:700}
+.voltar:hover{text-decoration:underline}
