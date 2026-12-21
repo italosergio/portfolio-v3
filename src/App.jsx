@@ -44,8 +44,7 @@ function PaginaProjetos() {
     window.addEventListener('hashchange', aoMudarHash);
     return () => window.removeEventListener('hashchange', aoMudarHash);
   }, []);
-  const selecao = projetos.slice(0, 6);
-  const visiveis = selecao.filter((p) => filtro === 'todos' || p.categoria === filtro);
+  const visiveis = projetos.filter((p) => filtro === 'todos' || p.categoria === filtro);
   return (
     <main className="pagina-projetos">
       <section className="projetos">
