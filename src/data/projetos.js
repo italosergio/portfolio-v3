@@ -126,4 +126,14 @@ export const projetos = [
     imagem: '/images/capa-bendita-pizzaria-hero.webp',
     tags: ['Restaurante', 'Delivery'],
   },
+  {
+    nome: 'Bendita Sorveteria & Açaiteria',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    descricao: 'Site para sorveteria e açaiteria em Barreirinhas, negócio irmão da Bendita Pizzaria, com açaí, sorvete expresso, galeria com zoom e pedido direto pelo WhatsApp.',
+    url: 'https://bendita-sorveteria.vercel.app',
+    github: 'https://github.com/italosergio/bendita-sorveteria',
+    imagem: '/images/capa-bendita-sorveteria-hero.webp',
+    tags: ['Sorveteria', 'Açaí'],
+  },
 ];
