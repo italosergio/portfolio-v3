@@ -136,4 +136,14 @@ export const projetos = [
     imagem: '/images/capa-bendita-sorveteria-hero.webp',
     tags: ['Sorveteria', 'Açaí'],
   },
+  {
+    nome: 'Brasa do Preguiças',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício · restaurante',
+    descricao: 'Restaurante fictício de cozinha de brasa no rio Preguiças, com duas versões no mesmo site: a Jornal, editorial em papel claro, e a Cinematográfica, em foto cheia ao pôr do sol.',
+    url: 'https://brasa-do-preguicas.vercel.app',
+    github: 'https://github.com/italosergio/brasa-do-preguicas',
+    imagem: '/images/capa-brasa-do-preguicas-hero.webp',
+    tags: ['Restaurante', 'Duas versões'],
+  },
 ];
