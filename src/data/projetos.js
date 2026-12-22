@@ -116,4 +116,14 @@ export const projetos = [
     imagem: '/images/capa-pousada-chico-santos-hero.webp',
     tags: ['Hospedagem', 'Barreirinhas'],
   },
+  {
+    nome: 'Bendita Pizzaria',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    descricao: 'Site para pizzaria com delivery em Barreirinhas, com sabores da casa, galeria com zoom e pedido direto pelo WhatsApp.',
+    url: 'https://bendita-pizzaria.vercel.app',
+    github: 'https://github.com/italosergio/bendita-pizzaria',
+    imagem: '/images/capa-bendita-pizzaria-hero.webp',
+    tags: ['Restaurante', 'Delivery'],
+  },
 ];
