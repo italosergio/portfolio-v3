@@ -146,4 +146,14 @@ export const projetos = [
     imagem: '/images/capa-brasa-do-preguicas-hero.webp',
     tags: ['Restaurante', 'Duas versões'],
   },
+  {
+    nome: 'Vento de Areia',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício · travessia a pé',
+    descricao: 'Agência fictícia de travessias a pé pelos Lençóis, de Barreirinhas a Santo Amaro em quatro dias dormindo em redários nos oásis, com roteiro dia a dia interativo e reserva pelo WhatsApp.',
+    url: 'https://vento-de-areia.vercel.app',
+    github: 'https://github.com/italosergio/vento-de-areia',
+    imagem: '/images/capa-vento-de-areia-hero.webp',
+    tags: ['Agência', 'Travessia a pé'],
+  },
 ];
