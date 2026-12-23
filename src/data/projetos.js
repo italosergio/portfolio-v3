@@ -156,4 +156,14 @@ export const projetos = [
     imagem: '/images/capa-vento-de-areia-hero.webp',
     tags: ['Agência', 'Travessia a pé'],
   },
+  {
+    nome: 'Maré de Areia Passeios',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício · passeios',
+    descricao: 'Operadora fictícia de passeios nos Lençóis com hero dividida e buscador por tipo e esforço, roteiros em bilhetes com canhoto de preço e simulador de reserva pelo WhatsApp.',
+    url: 'https://mare-de-areia-passeios.vercel.app',
+    github: 'https://github.com/italosergio/mare-de-areia-passeios',
+    imagem: '/images/capa-mare-de-areia-passeios-hero.webp',
+    tags: ['Passeios', 'Lençóis Maranhenses'],
+  },
 ];
