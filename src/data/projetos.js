@@ -6,8 +6,8 @@
 export const contato = {
   whatsapp: 'https://wa.me/5588994693031',
   whatsappNumero: '(88) 99469-3031',
-  instagram: 'https://www.instagram.com/italosergio/',
-  instagramHandle: '@italosergio',
+  instagram: 'https://www.instagram.com/italosergio.com.br',
+  instagramHandle: '@italosergio.com.br',
   github: 'https://github.com/italosergio',
   githubHandle: 'italosergio',
 };
