@@ -336,6 +336,14 @@ button.btn{font:inherit;cursor:pointer}
   .servicos-cta-final{padding:28px 22px}
   .servicos-grupo-titulo{margin-top:48px}
 }
+/* busca por palavra-chave da página de serviços (26/12/2026):
+   reaproveita .busca-projetos/.campo-busca da página de projetos,
+   com campo mais alto para tocar fácil no celular */
+.busca-servicos{margin-top:36px}
+.busca-servicos .campo-busca{padding-top:10px;padding-bottom:10px}
+.busca-servicos .campo-busca input{padding:12px 0;font-size:1.05rem}
+.busca-servicos .limpar-busca{width:44px;height:44px}
+.sem-resultados-acoes{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
 
 /* ===== Busca da página de projetos (26/12/2026) =====
    Pesquisa por categoria, nome ou data, com a contagem de projetos

@@ -309,8 +309,42 @@ function PaginaErros() {
   );
 }
 
+// Busca por palavra-chave da página de serviços (Ítalo, 26/12/2026):
+// filtra serviços principais e sistemas de IA por nome, descrição,
+// categoria e linha "No turismo:", sem diferenciar maiúsculas nem
+// acentos. Cada palavra digitada precisa aparecer no texto do serviço.
+function correspondeBuscaServico(servico, categoria, busca) {
+  const termo = normalizar(busca);
+  if (!termo) return true;
+  const texto = normalizar([
+    servico.nome,
+    servico.descricao,
+    servico.turismo,
+    categoria,
+  ].join(' '));
+  return termo.split(/\s+/).every((palavra) => texto.includes(palavra));
+}
+
 function PaginaServicos() {
+  const [busca, setBusca] = useState('');
   const totalSistemas = categoriasSistemasIA.reduce((n, c) => n + c.sistemas.length, 0);
+  const totalServicos = servicosPrincipais.length + totalSistemas;
+  const buscando = busca.trim() !== '';
+
+  const principaisVisiveis = servicosPrincipais
+    .map((s, i) => ({ ...s, numero: i + 1 }))
+    .filter((s) => correspondeBuscaServico(s, 'Serviços principais', busca));
+  const categoriasVisiveis = categoriasSistemasIA
+    .map((categoria) => ({
+      ...categoria,
+      sistemas: categoria.sistemas.filter((sistema) => (
+        correspondeBuscaServico(sistema, categoria.titulo, busca)
+      )),
+    }))
+    .filter((categoria) => categoria.sistemas.length > 0);
+  const totalEncontrados = principaisVisiveis.length
+    + categoriasVisiveis.reduce((n, c) => n + c.sistemas.length, 0);
+
   return (
     <main className="pagina-servicos">
       <section className="secao servicos-pagina">
@@ -330,23 +364,76 @@ function PaginaServicos() {
             <a className="btn btn-ghost btn-big" href="#/projetos">Ver projetos publicados</a>
           </div>
 
-          <h3 className="servicos-grupo-titulo">Serviços principais</h3>
-          <div className="grade-4">
-            {servicosPrincipais.map((s, i) => (
-              <article className="mini-card" key={s.nome}>
-                <span className="servico-num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{s.nome}</h3>
-                <p>{s.descricao}</p>
-              </article>
-            ))}
+          <div className="busca-projetos busca-servicos">
+            <label className="campo-busca">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.8-3.8" />
+              </svg>
+              <input
+                type="search"
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Escape') setBusca(''); }}
+                placeholder="Buscar por palavra-chave — ex.: whatsapp, avaliação, site"
+                aria-label="Buscar serviços por palavra-chave"
+              />
+              {busca && (
+                <button type="button" className="limpar-busca" onClick={() => setBusca('')} aria-label="Limpar busca">
+                  ×
+                </button>
+              )}
+            </label>
+            <p className="contagem-projetos" aria-live="polite">
+              <strong>{totalEncontrados}</strong>{' '}
+              {totalEncontrados === 1 ? 'serviço encontrado' : 'serviços encontrados'}
+              {buscando ? ` de ${totalServicos}` : ''}
+            </p>
           </div>
 
-          <h3 className="servicos-grupo-titulo">Sistemas de IA para o seu negócio</h3>
-          <p className="lead">
-            São {totalSistemas} sistemas que eu monto sob medida para a sua operação. Escolha pelo problema que
-            você quer resolver — ou me chama no WhatsApp que eu indico o caminho.
-          </p>
-          {categoriasSistemasIA.map((categoria) => (
+          {totalEncontrados === 0 ? (
+            <div className="sem-resultados">
+              <h3>Nenhum serviço encontrado para “{busca.trim()}”</h3>
+              <p>
+                Tente outra palavra — por exemplo “whatsapp”, “avaliação” ou “site”.
+                Se preferir, me conta o que você precisa que eu indico o serviço certo.
+              </p>
+              <div className="sem-resultados-acoes">
+                <button type="button" className="btn btn-ghost" onClick={() => setBusca('')}>
+                  Limpar busca
+                </button>
+                <a className="btn btn-ciano" href={contato.whatsapp} target="_blank" rel="noreferrer">
+                  Chamar no WhatsApp {contato.whatsappNumero}
+                </a>
+              </div>
+            </div>
+          ) : (
+            <>
+          {principaisVisiveis.length > 0 && (
+            <>
+              <h3 className="servicos-grupo-titulo">Serviços principais</h3>
+              <div className="grade-4">
+                {principaisVisiveis.map((s) => (
+                  <article className="mini-card" key={s.nome}>
+                    <span className="servico-num">{String(s.numero).padStart(2, '0')}</span>
+                    <h3>{s.nome}</h3>
+                    <p>{s.descricao}</p>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
+
+          {categoriasVisiveis.length > 0 && (
+            <>
+              <h3 className="servicos-grupo-titulo">Sistemas de IA para o seu negócio</h3>
+              <p className="lead">
+                São {totalSistemas} sistemas que eu monto sob medida para a sua operação. Escolha pelo problema que
+                você quer resolver — ou me chama no WhatsApp que eu indico o caminho.
+              </p>
+            </>
+          )}
+          {categoriasVisiveis.map((categoria) => (
             <div className="categoria-ia" key={categoria.id}>
               <h4>{categoria.titulo}</h4>
               <p className="categoria-ia-desc">{categoria.descricao}</p>
@@ -369,6 +456,8 @@ function PaginaServicos() {
               </div>
             </div>
           ))}
+            </>
+          )}
 
           <div className="servicos-cta-final">
             <h3>Não sabe por onde começar?</h3>
