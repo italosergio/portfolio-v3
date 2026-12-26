@@ -5,6 +5,10 @@
 // categoria: 'produto' | 'cliente' | 'conceito'
 // REGRA (Ítalo, 26/12/2026): todo projeto entra com a data de lançamento
 // (campo lancamento, formato dd/mm/aaaa), exibida no card do projeto.
+// REGRA (Ítalo, 26/12/2026): a página de projetos pesquisa por categoria,
+// nome ou data — a categoria da busca é a PRIMEIRA tag do projeto
+// (ex.: 'Agência', 'Restaurante', 'Hospedagem', 'Transfers'), então o
+// projeto novo já entra na busca ao ser adicionado, sem cadastro extra.
 export const contato = {
   whatsapp: 'https://wa.me/5588994693031',
   whatsappNumero: '(88) 99469-3031',
@@ -226,5 +230,16 @@ export const projetos = [
     github: 'https://github.com/italosergio/farol-do-tucum-transfers',
     imagem: '/images/capa-farol-do-tucum-transfers-hero.webp',
     tags: ['Transfers', 'Cotação online'],
+  },
+  {
+    nome: 'Cafofo do Beto',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    lancamento: '26/12/2026',
+    descricao: 'Site-prévia para casa por temporada em Barreirinhas, com suítes, piscina, terraço de redes, galeria com zoom e reserva de datas direto no WhatsApp da casa.',
+    url: 'https://cafofo-do-beto.vercel.app',
+    github: 'https://github.com/italosergio/cafofo-do-beto',
+    imagem: '/images/capa-cafofo-do-beto-hero.webp',
+    tags: ['Casa por temporada', 'Barreirinhas'],
   },
 ];

@@ -51,18 +51,88 @@ function CardProjeto({ p }) {
   );
 }
 
+// Busca da página de projetos (Ítalo, 26/12/2026): pesquisar por categoria
+// (segmento do negócio), por nome ou por data de lançamento, sempre com o
+// número de projetos que estão aparecendo na tela.
+// A categoria é a primeira tag do projeto (ex.: 'Agência', 'Restaurante');
+// projeto novo entra na busca automaticamente ao ser adicionado à lista.
+function categoriaDoProjeto(p) {
+  return p.segmento || p.tags?.[0] || 'Outros';
+}
+
+function normalizar(texto) {
+  return String(texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+const meses = [
+  'janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho',
+  'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+];
+
+// Formas de escrever a data que a busca aceita: 22/12/2026, 22/12, 12/2026,
+// 2026-12-22, 22-12-2026, dezembro, dez/2026, dezembro de 2026.
+function formasDaData(lancamento) {
+  const [dia, mes, ano] = String(lancamento || '').split('/');
+  if (!dia || !mes || !ano) return [String(lancamento || '')];
+  const nomeMes = meses[Number(mes) - 1] || '';
+  const abrevMes = nomeMes.slice(0, 3);
+  return [
+    `${dia}/${mes}/${ano}`,
+    `${dia}/${mes}`,
+    `${mes}/${ano}`,
+    `${ano}-${mes}-${dia}`,
+    `${dia}-${mes}-${ano}`,
+    `${dia}.${mes}.${ano}`,
+    nomeMes,
+    abrevMes,
+    `${nomeMes}/${ano}`,
+    `${abrevMes}/${ano}`,
+    `${nomeMes} de ${ano}`,
+    `${abrevMes} de ${ano}`,
+    `${dia} de ${nomeMes}`,
+    `${dia} de ${nomeMes} de ${ano}`,
+  ];
+}
+
+function correspondeBusca(p, busca) {
+  const termo = normalizar(busca);
+  if (!termo) return true;
+  const texto = normalizar([
+    p.nome,
+    categoriaDoProjeto(p),
+    p.rotulo,
+    ...(p.tags || []),
+    ...formasDaData(p.lancamento),
+  ].join(' '));
+  // Cada palavra digitada precisa aparecer (ex.: "bendita 22/12").
+  return termo.split(/\s+/).every((palavra) => texto.includes(palavra));
+}
+
 function PaginaProjetos() {
   const [filtro, setFiltro] = useState('todos');
-  const [pagina, setPagina] = useState(() => (window.location.hash === '#/projetos' ? 'projetos' : 'home'));
-  useEffect(() => {
-    const aoMudarHash = () => {
-      setPagina(window.location.hash === '#/projetos' ? 'projetos' : 'home');
-      if (window.location.hash === '#/projetos') window.scrollTo(0, 0);
-    };
-    window.addEventListener('hashchange', aoMudarHash);
-    return () => window.removeEventListener('hashchange', aoMudarHash);
-  }, []);
-  const visiveis = projetos.filter((p) => filtro === 'todos' || p.categoria === filtro);
+  const [categoria, setCategoria] = useState('todas');
+  const [busca, setBusca] = useState('');
+
+  const categorias = [...new Set(projetos.map(categoriaDoProjeto))]
+    .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+    .map((nome) => ({
+      nome,
+      total: projetos.filter((p) => categoriaDoProjeto(p) === nome).length,
+    }));
+
+  const visiveis = projetos.filter((p) => (
+    (filtro === 'todos' || p.categoria === filtro)
+    && (categoria === 'todas' || categoriaDoProjeto(p) === categoria)
+    && correspondeBusca(p, busca)
+  ));
+
+  const temFiltroAtivo = filtro !== 'todos' || categoria !== 'todas' || busca.trim() !== '';
+  const limpar = () => { setFiltro('todos'); setCategoria('todas'); setBusca(''); };
+
   return (
     <main className="pagina-projetos">
       <section className="projetos">
@@ -72,18 +142,103 @@ function PaginaProjetos() {
           <h2>Todos os projetos</h2>
           <p className="lead">
             {projetos.length} projetos publicados — clientes reais de prospecção e conceitos fictícios de turismo,
-            atualizados todos os dias.
+            atualizados todos os dias. Pesquise por categoria, nome ou data de lançamento.
           </p>
-          <div className="filtros" role="tablist" aria-label="Filtrar projetos">
-            {filtros.map(([id, rotulo]) => (
-              <button key={id} className={filtro === id ? 'filtro ativo' : 'filtro'} onClick={() => setFiltro(id)}>
-                {rotulo}
+
+          <div className="busca-projetos">
+            <label className="campo-busca">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.8-3.8" />
+              </svg>
+              <input
+                type="search"
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+                placeholder="Buscar por nome ou data — ex.: Bendita ou 22/12/2026"
+                aria-label="Buscar projetos por nome ou data de lançamento"
+              />
+              {busca && (
+                <button type="button" className="limpar-busca" onClick={() => setBusca('')} aria-label="Limpar busca">
+                  ×
+                </button>
+              )}
+            </label>
+            <p className="contagem-projetos" aria-live="polite">
+              Mostrando <strong>{visiveis.length}</strong> de {projetos.length}{' '}
+              {projetos.length === 1 ? 'projeto' : 'projetos'}
+            </p>
+          </div>
+
+          <div className="grupo-filtros">
+            <span className="filtros-rotulo">Categoria</span>
+            <div className="filtros filtros-pagina" role="group" aria-label="Filtrar projetos por categoria">
+              <button
+                type="button"
+                className={categoria === 'todas' ? 'filtro ativo' : 'filtro'}
+                aria-pressed={categoria === 'todas'}
+                onClick={() => setCategoria('todas')}
+              >
+                Todas ({projetos.length})
               </button>
-            ))}
+              {categorias.map(({ nome, total }) => (
+                <button
+                  key={nome}
+                  type="button"
+                  className={categoria === nome ? 'filtro ativo' : 'filtro'}
+                  aria-pressed={categoria === nome}
+                  onClick={() => setCategoria(categoria === nome ? 'todas' : nome)}
+                >
+                  {nome} ({total})
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="cards">
-            {visiveis.map((p) => <CardProjeto key={p.nome} p={p} />)}
+
+          <div className="grupo-filtros">
+            <span className="filtros-rotulo">Tipo</span>
+            <div className="filtros filtros-pagina" role="group" aria-label="Filtrar projetos por tipo">
+              {filtros.map(([id, rotulo]) => {
+                const total = id === 'todos'
+                  ? projetos.length
+                  : projetos.filter((p) => p.categoria === id).length;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    className={filtro === id ? 'filtro ativo' : 'filtro'}
+                    aria-pressed={filtro === id}
+                    onClick={() => setFiltro(id)}
+                  >
+                    {rotulo} ({total})
+                  </button>
+                );
+              })}
+              {temFiltroAtivo && (
+                <button type="button" className="filtro limpar-filtros" onClick={limpar}>
+                  Limpar busca e filtros
+                </button>
+              )}
+            </div>
           </div>
+
+          {visiveis.length > 0 ? (
+            <div className="cards">
+              {visiveis.map((p) => <CardProjeto key={p.nome} p={p} />)}
+            </div>
+          ) : (
+            <div className="sem-resultados">
+              <h3>Nenhum projeto encontrado</h3>
+              <p>
+                Nenhum projeto combina com essa busca
+                {categoria !== 'todas' ? ` na categoria ${categoria}` : ''}.
+                Tente outro nome, outra data ou limpe os filtros.
+              </p>
+              <button type="button" className="btn btn-ciano" onClick={limpar}>
+                Limpar busca e filtros
+              </button>
+            </div>
+          )}
         </div>
       </section>
     </main>
