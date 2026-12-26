@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { contato, produtoPrincipal, projetos } from './data/projetos.js';
+import { categoriasSistemasIA, servicosPrincipais } from './data/servicos.js';
 
 const filtros = [
   ['todos', 'Todos'],
@@ -88,15 +89,96 @@ function PaginaProjetos() {
   );
 }
 
+function paginaDoHash() {
+  if (window.location.hash === '#/projetos') return 'projetos';
+  if (window.location.hash === '#/servicos') return 'servicos';
+  return 'home';
+}
+
+function PaginaServicos() {
+  const totalSistemas = categoriasSistemasIA.reduce((n, c) => n + c.sistemas.length, 0);
+  return (
+    <main className="pagina-servicos">
+      <section className="secao servicos-pagina">
+        <div className="wrap">
+          <a className="voltar" href="#topo">← Voltar para a página inicial</a>
+          <p className="eyebrow">Serviços</p>
+          <h2>Tudo que eu faço para o seu negócio <span>vender melhor</span></h2>
+          <p className="lead">
+            Sites, presença digital e {totalSistemas} sistemas de inteligência artificial para agências, pousadas,
+            restaurantes e passeios — principalmente no WhatsApp, onde o cliente do turismo já está.
+            Sem preço de tabela: cada negócio é um caso, e o orçamento é conversado direto comigo.
+          </p>
+          <div className="hero-cta">
+            <a className="btn btn-ciano btn-big" href={contato.whatsapp} target="_blank" rel="noreferrer">
+              Pedir orçamento no WhatsApp {contato.whatsappNumero}
+            </a>
+            <a className="btn btn-ghost btn-big" href="#/projetos">Ver projetos publicados</a>
+          </div>
+
+          <h3 className="servicos-grupo-titulo">Serviços principais</h3>
+          <div className="grade-4">
+            {servicosPrincipais.map((s, i) => (
+              <article className="mini-card" key={s.nome}>
+                <span className="servico-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{s.nome}</h3>
+                <p>{s.descricao}</p>
+              </article>
+            ))}
+          </div>
+
+          <h3 className="servicos-grupo-titulo">Sistemas de IA para o seu negócio</h3>
+          <p className="lead">
+            São {totalSistemas} sistemas que eu monto sob medida para a sua operação. Escolha pelo problema que
+            você quer resolver — ou me chama no WhatsApp que eu indico o caminho.
+          </p>
+          {categoriasSistemasIA.map((categoria) => (
+            <div className="categoria-ia" key={categoria.id}>
+              <h4>{categoria.titulo}</h4>
+              <p className="categoria-ia-desc">{categoria.descricao}</p>
+              <div className="grade-3">
+                {categoria.sistemas.map((sistema) => (
+                  <article className="mini-card sistema-card" key={sistema.nome}>
+                    <h3>{sistema.nome}</h3>
+                    <p>{sistema.descricao}</p>
+                    <p className="sistema-turismo"><strong>No turismo:</strong> {sistema.turismo}</p>
+                    <a
+                      className="visitar"
+                      href={`${contato.whatsapp}?text=${encodeURIComponent(`Olá, Ítalo! Quero saber mais sobre o sistema: ${sistema.nome}`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Quero esse sistema →
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <div className="servicos-cta-final">
+            <h3>Não sabe por onde começar?</h3>
+            <p>Me conta como seu negócio vende hoje e eu te mostro o que faz sentido primeiro — sem compromisso.</p>
+            <a className="btn btn-ciano btn-big" href={contato.whatsapp} target="_blank" rel="noreferrer">
+              Falar comigo no WhatsApp {contato.whatsappNumero}
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export default function App() {
   const [filtro, setFiltro] = useState('todos');
   const passo = usePassoProjetos();
   const [paginas, setPaginas] = useState(1);
-  const [pagina, setPagina] = useState(() => (window.location.hash === '#/projetos' ? 'projetos' : 'home'));
+  const [pagina, setPagina] = useState(paginaDoHash);
   useEffect(() => {
     const aoMudarHash = () => {
-      setPagina(window.location.hash === '#/projetos' ? 'projetos' : 'home');
-      if (window.location.hash === '#/projetos') window.scrollTo(0, 0);
+      const nova = paginaDoHash();
+      setPagina(nova);
+      if (nova !== 'home') window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', aoMudarHash);
     return () => window.removeEventListener('hashchange', aoMudarHash);
@@ -120,7 +202,7 @@ export default function App() {
         </a>
         <nav className="nav">
           <a href="#eloturi">EloTuri</a>
-          <a href="#servicos">Serviços</a>
+          <a href="#/servicos">Serviços</a>
           <a href="#/projetos">Projetos</a>
           <a href="#processo">Processo</a>
           <a href="#sobre">Sobre</a>
@@ -131,7 +213,7 @@ export default function App() {
         </nav>
       </header>
 
-      {pagina === 'projetos' ? <PaginaProjetos /> : (
+      {pagina === 'projetos' ? <PaginaProjetos /> : pagina === 'servicos' ? <PaginaServicos /> : (
       <main id="topo">
         <section className="hero">
           <div className="wrap hero-grid">
@@ -200,14 +282,16 @@ export default function App() {
             <h2>Serviços para o turismo<br /><span>vender melhor</span></h2>
             <p className="lead">Tecnologia pensada para quem vive do turismo nos Lençóis — sem complicar a operação de quem atende.</p>
             <div className="grade-4">
-              <article className="mini-card"><span className="servico-num">01</span><h3>Sites para turismo</h3><p>Sites profissionais e rápidos para apresentar seu negócio, seus passeios, quartos ou cardápio — com botão direto para reserva.</p></article>
-              <article className="mini-card"><span className="servico-num">02</span><h3>Plataformas e produtos digitais</h3><p>Produtos como o EloTuri: disponibilidade em tempo real, busca com filtros e contato direto entre empresas do setor.</p></article>
-              <article className="mini-card"><span className="servico-num">03</span><h3>Presença digital completa</h3><p>Agências, pousadas, restaurantes e passeios com link profissional para a bio do Instagram e para parceiros.</p></article>
-              <article className="mini-card"><span className="servico-num">04</span><h3>Automação e organização</h3><p>Fluxos que organizam a operação: pedidos e reservas chegando estruturados no WhatsApp, sem retrabalho.</p></article>
-              <article className="mini-card"><span className="servico-num">05</span><h3>Social media</h3><p>É cuidar das redes sociais do seu negócio por você: planejar o que postar, criar as artes e os textos e manter o Instagram sempre ativo, para o cliente lembrar de você e confiar antes de reservar.</p></article>
-              <article className="mini-card"><span className="servico-num">06</span><h3>Sistemas de gerenciamento (CMS)</h3><p>É um painel simples para você mesmo atualizar seu site sem precisar de programador: trocar fotos, preços, cardápio, quartos e textos em poucos cliques, direto do celular ou do computador.</p></article>
-              <article className="mini-card"><span className="servico-num">07</span><h3>Agente de WhatsApp</h3><p>É um atendente virtual inteligente no seu WhatsApp: responde clientes na hora, tira dúvidas, mostra passeios, quartos e cardápio e já deixa a reserva encaminhada — mesmo fora do horário comercial.</p></article>
-              <article className="mini-card"><span className="servico-num">08</span><h3>Tráfego pago</h3><p>É anunciar na internet pagando para aparecer para as pessoas certas: seu passeio, pousada ou restaurante mostrado no Instagram e no Google para quem está procurando viajar, trazendo clientes novos direto pro seu WhatsApp.</p></article>
+              {servicosPrincipais.map((s, i) => (
+                <article className="mini-card" key={s.nome}>
+                  <span className="servico-num">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{s.nome}</h3>
+                  <p>{s.descricao}</p>
+                </article>
+              ))}
+            </div>
+            <div className="ver-todos">
+              <a className="btn btn-ciano btn-big" href="#/servicos">Ver todos os serviços e sistemas de IA →</a>
             </div>
           </div>
         </section>
