@@ -44,6 +44,7 @@ function CardProjeto({ p }) {
         <div className="tags">
           {p.tags.map((t) => <span key={t} className="chip suave">{t}</span>)}
         </div>
+        {p.lancamento && <span className="lancamento">Lançado em {p.lancamento}</span>}
         <span className="visitar">Visitar site →</span>
       </div>
     </a>

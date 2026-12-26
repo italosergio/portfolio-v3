@@ -59,6 +59,7 @@ h3{margin:.5rem 0 .3rem;font-size:1.35rem}
 .card img{aspect-ratio:16/10;object-fit:cover;width:100%}
 .corpo{padding:22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .corpo p{margin:0;color:var(--suave);flex:1}
+.lancamento{color:var(--suave);font-size:.84rem;font-weight:600;letter-spacing:.02em}
 .visitar{font-weight:800;color:var(--ciano);text-decoration:none;margin-top:6px}
 .visitar:hover{color:var(--dourado)}
 
