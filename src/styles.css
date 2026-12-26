@@ -420,3 +420,35 @@ section[id], main[id]{scroll-margin-top:104px}
 .erro-correcao{margin-top:12px!important;padding-top:12px;border-top:1px solid var(--linha)}
 .erro-correcao strong{color:var(--dourado)}
 @media(max-width:860px){.erros-lista{grid-template-columns:1fr}}
+
+/* ===== Seção Sobre refeita (26/12/2026) ===== */
+.sobre{position:relative;background:radial-gradient(760px 420px at 8% 0%,rgba(34,211,238,.12),transparent 60%),radial-gradient(640px 380px at 96% 100%,rgba(217,164,65,.1),transparent 60%),var(--navy-2)}
+.sobre-grid{align-items:center}
+.sobre h2 span{color:var(--ciano)}
+.foto-sobre{position:relative;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.foto-sobre img{min-height:0;aspect-ratio:4/4.6}
+.foto-sobre figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:38px 20px 16px;background:linear-gradient(180deg,transparent,rgba(4,18,46,.94) 55%)}
+.foto-sobre figcaption strong{font-size:1.1rem}
+.foto-sobre figcaption span{color:var(--suave);font-size:.9rem}
+.sobre-texto .lead{max-width:680px}
+.sobre-paragrafo{color:var(--suave);font-size:1.05rem;line-height:1.7;max-width:680px;margin:16px 0 0}
+.sobre-numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;max-width:680px}
+.sobre-numeros div{background:rgba(4,18,46,.65);border:1px solid var(--linha);padding:16px 12px;text-align:center;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.sobre-numeros strong{display:block;color:var(--ciano);font-size:1.7rem;line-height:1.1}
+.sobre-numeros span{color:var(--suave);font-size:.85rem}
+.sobre-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.sobre-redes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 0;color:var(--suave)}
+.sobre-redes a{color:var(--ciano);font-weight:700;text-decoration:none}
+.sobre-redes a:hover{color:var(--dourado);text-decoration:underline}
+.sobre-diferenciais{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.sobre-diferenciais .mini-card{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
+@media(max-width:900px){
+  .sobre-diferenciais{grid-template-columns:1fr}
+  .foto-sobre img{aspect-ratio:4/3.4}
+}
+@media(max-width:520px){
+  .sobre-numeros{grid-template-columns:repeat(3,1fr);gap:8px}
+  .sobre-numeros strong{font-size:1.3rem}
+  .sobre-numeros span{font-size:.74rem}
+  .sobre-cta .btn{flex:1 1 auto;justify-content:center;text-align:center}
+}

@@ -16,6 +16,8 @@ export const contato = {
   instagramHandle: '@italosergio.com.br',
   github: 'https://github.com/italosergio',
   githubHandle: 'italosergio',
+  linkedin: 'https://www.linkedin.com/in/italosergio',
+  linkedinHandle: 'in/italosergio',
 };
 
 export const produtoPrincipal = {

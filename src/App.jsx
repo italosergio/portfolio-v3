@@ -638,24 +638,66 @@ export default function App() {
         </section>
 
         <section className="sobre" id="sobre">
-          <div className="wrap sobre-grid">
-            <figure className="foto-sobre">
-              <img src="/images/italo-trabalhando.webp" alt="Ítalo Sérgio trabalhando com notebook e monitor com código" loading="lazy" />
-            </figure>
-            <div>
-              <p className="eyebrow">Sobre</p>
-              <h2>Turismo e tecnologia, no mesmo elo</h2>
-              <p className="lead">
-                Sou programador e trabalho com turismo em Barreirinhas — desenvolvo produtos web próprios e sites para negócios do setor. Meu foco é
-                organizar o setor: disponibilidade em tempo real, sites profissionais para negócios
-                locais e contato direto pelo WhatsApp, sem fricção para quem vende nem para quem viaja.
-              </p>
+          <div className="wrap">
+            <div className="sobre-grid">
+              <figure className="foto-sobre">
+                <img src="/images/italo-trabalhando.webp" alt="Ítalo Sérgio trabalhando com notebook e monitor com código" loading="lazy" />
+                <figcaption>
+                  <strong>Ítalo Sérgio</strong>
+                  <span>Programador · IS DEV · Barreirinhas, MA</span>
+                </figcaption>
+              </figure>
+              <div className="sobre-texto">
+                <p className="eyebrow">Sobre mim</p>
+                <h2>Quem programa também <span>vive o turismo daqui</span></h2>
+                <p className="lead">
+                  Sou Ítalo Sérgio, programador em Barreirinhas, porta de entrada dos Lençóis
+                  Maranhenses. Trabalho com turismo e tecnologia ao mesmo tempo: construo o
+                  EloTuri, a plataforma que conecta agências e hospedagens pelo mesmo elo, e crio
+                  sites para pousadas, agências, restaurantes e passeios da região.
+                </p>
+                <p className="sobre-paragrafo">
+                  Conhecer o setor por dentro muda o produto. Eu sei que a reserva fecha no
+                  WhatsApp, que a disponibilidade de uma pousada muda toda hora e que o negócio
+                  local não tem tempo para sistema complicado. Por isso faço tecnologia direta:
+                  protótipo funcionando antes de qualquer publicação, contato sem fricção para
+                  quem vende e para quem viaja, e evolução todos os dias — como mostram os
+                  projetos publicados neste portfólio.
+                </p>
+                <div className="sobre-numeros">
+                  <div><strong>{projetos.length}</strong><span>projetos publicados</span></div>
+                  <div><strong>21</strong><span>hospedagens no EloTuri</span></div>
+                  <div><strong>Diário</strong><span>site novo e evolução</span></div>
+                </div>
+                <div className="sobre-cta">
+                  <a className="btn btn-ciano btn-big" href={contato.whatsapp} target="_blank" rel="noreferrer">
+                    Falar comigo no WhatsApp
+                  </a>
+                  <a className="btn btn-ghost btn-big" href="#/projetos">Ver projetos</a>
+                </div>
+                <p className="sobre-redes">
+                  <a href={contato.github} target="_blank" rel="noreferrer">GitHub @{contato.githubHandle}</a>
+                  <span aria-hidden="true">·</span>
+                  <a href={contato.linkedin} target="_blank" rel="noreferrer">LinkedIn {contato.linkedinHandle}</a>
+                  <span aria-hidden="true">·</span>
+                  <a href={contato.instagram} target="_blank" rel="noreferrer">Instagram {contato.instagramHandle}</a>
+                </p>
+              </div>
             </div>
-            <ul className="servicos">
-              <li><strong>Plataformas para turismo</strong><span>Produtos como o EloTuri, ligando agências e hospedagens.</span></li>
-              <li><strong>Sites para negócios locais</strong><span>Pousadas, restaurantes, agências e passeios com presença profissional.</span></li>
-              <li><strong>Reserva pelo WhatsApp</strong><span>Botões e fluxos que levam o cliente direto à conversa.</span></li>
-            </ul>
+            <div className="sobre-diferenciais">
+              <article className="mini-card">
+                <h3>Conheço o turismo daqui</h3>
+                <p>Moro e trabalho em Barreirinhas e estou estudando para atuar também como guia. Não programo para o turismo de fora: programo de dentro dele.</p>
+              </article>
+              <article className="mini-card">
+                <h3>Você vê antes de publicar</h3>
+                <p>Todo site nasce como protótipo funcionando, com a logo e as fotos do negócio. Nada vai ao ar sem o seu ok.</p>
+              </article>
+              <article className="mini-card">
+                <h3>Direto no WhatsApp</h3>
+                <p>Botões e fluxos que levam o cliente direto à conversa, do jeito que agências e hospedagens já vendem hoje.</p>
+              </article>
+            </div>
           </div>
         </section>
 
