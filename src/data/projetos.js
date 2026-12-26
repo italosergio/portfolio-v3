@@ -250,4 +250,15 @@ export const projetos = [
     imagem: '/images/capa-cafofo-do-beto-hero.webp',
     tags: ['Casa por temporada', 'Barreirinhas'],
   },
+  {
+    nome: 'Sumaúma EcoTour',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    lancamento: '26/12/2026',
+    descricao: 'Site-prévia para agência de ecoturismo de Barreirinhas, com experiências nos Lençóis e no Rio Preguiças sob consulta, galeria com zoom e consulta direta pelo WhatsApp da empresa.',
+    url: 'https://sumauma-ecotour.vercel.app',
+    github: 'https://github.com/italosergio/sumauma-ecotour',
+    imagem: '/images/capa-sumauma-ecotour-hero.webp',
+    tags: ['Agência', 'Ecoturismo'],
+  },
 ];
