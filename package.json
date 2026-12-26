@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Site fict\u00edcio da Areia Serena Viagens \u2014 ag\u00eancia de turismo em Barreirinhas/MA, Len\u00e7\u00f3is Maranhenses",
+  "description": "Portfólio de Ítalo Sérgio (IS DEV) — programador de tecnologia para turismo nos Lençóis Maranhenses, com o EloTuri como produto principal",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

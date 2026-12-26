@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { contato, produtoPrincipal, projetos } from './data/projetos.js';
 import { categoriasSistemasIA, servicosPrincipais } from './data/servicos.js';
+import { auditorias } from './data/erros.js';
 
 const filtros = [
   ['todos', 'Todos'],
-  ['cliente', 'Clientes reais'],
+  ['cliente', 'Empresas reais'],
   ['conceito', 'Conceitos'],
 ];
 
@@ -35,7 +36,8 @@ function WhatsIcon() {
 
 function CardProjeto({ p }) {
   return (
-    <a className="card card-link" href={p.url} target="_blank" rel="noreferrer" aria-label={`Visitar site ${p.nome}`}>
+    <article className="card card-link">
+      <a className="card-overlay" href={p.url} target="_blank" rel="noreferrer" aria-label={`Visitar site ${p.nome}`} />
       <img className={p.logo ? "card-logo" : ""} src={p.imagem} alt={p.logo ? `Logo ${p.nome}` : p.nome} loading="lazy" />
       <div className="corpo">
         <span className={`chip ${p.categoria}`}>{p.rotulo}</span>
@@ -45,9 +47,16 @@ function CardProjeto({ p }) {
           {p.tags.map((t) => <span key={t} className="chip suave">{t}</span>)}
         </div>
         {p.lancamento && <span className="lancamento">Lançado em {p.lancamento}</span>}
-        <span className="visitar">Visitar site →</span>
+        <div className="card-acoes">
+          <span className="visitar">Visitar site →</span>
+          {p.github && (
+            <a className="visitar visitar-github" href={p.github} target="_blank" rel="noreferrer" aria-label={`Código do projeto ${p.nome} no GitHub`}>
+              Código no GitHub
+            </a>
+          )}
+        </div>
       </div>
-    </a>
+    </article>
   );
 }
 
@@ -141,7 +150,7 @@ function PaginaProjetos() {
           <p className="eyebrow">Portfólio completo</p>
           <h2>Todos os projetos</h2>
           <p className="lead">
-            {projetos.length} projetos publicados — clientes reais de prospecção e conceitos fictícios de turismo,
+            {projetos.length} projetos publicados — empresas reais de prospecção e conceitos fictícios de turismo,
             atualizados todos os dias. Pesquise por categoria, nome ou data de lançamento.
           </p>
 
@@ -248,7 +257,56 @@ function PaginaProjetos() {
 function paginaDoHash() {
   if (window.location.hash === '#/projetos') return 'projetos';
   if (window.location.hash === '#/servicos') return 'servicos';
+  if (window.location.hash === '#/erros') return 'erros';
   return 'home';
+}
+
+// Registro de erros encontrados e corrigidos (pedido de Ítalo, 26/12/2026).
+function PaginaErros() {
+  return (
+    <main className="pagina-erros">
+      <section className="secao">
+        <div className="wrap">
+          <a className="voltar" href="#topo">← Voltar para a página inicial</a>
+          <p className="eyebrow">Transparência</p>
+          <h2>Erros encontrados <span>e corrigidos</span></h2>
+          <p className="lead">
+            Este portfólio é auditado como qualquer site que eu entrego: os erros encontrados ficam
+            registrados aqui, com a correção feita em cada um.
+          </p>
+          {auditorias.map((auditoria) => (
+            <div className="auditoria" key={auditoria.data}>
+              <h3 className="servicos-grupo-titulo">{auditoria.titulo} · {auditoria.data}</h3>
+              <p className="lead">{auditoria.resumo}</p>
+              <div className="erros-lista">
+                {auditoria.erros.map((erro, i) => (
+                  <article className="erro-card" key={erro.titulo}>
+                    <div className="erro-cabecalho">
+                      <span className="erro-num">{String(i + 1).padStart(2, '0')}</span>
+                      <div>
+                        <h4>{erro.titulo}</h4>
+                        <span className="erro-onde">{erro.onde}</span>
+                      </div>
+                      <span className="erro-status">{erro.status}</span>
+                    </div>
+                    <p>{erro.descricao}</p>
+                    <p className="erro-correcao"><strong>Correção:</strong> {erro.correcao}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="servicos-cta-final">
+            <h3>Achou algum erro neste site?</h3>
+            <p>Me avisa no WhatsApp que eu corrijo e registro aqui também.</p>
+            <a className="btn btn-ciano btn-big" href={contato.whatsapp} target="_blank" rel="noreferrer">
+              Avisar no WhatsApp {contato.whatsappNumero}
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }
 
 function PaginaServicos() {
@@ -325,18 +383,51 @@ function PaginaServicos() {
   );
 }
 
+const linksMenu = [
+  ['#eloturi', 'EloTuri'],
+  ['#/servicos', 'Serviços'],
+  ['#/projetos', 'Projetos'],
+  ['#processo', 'Processo'],
+  ['#sobre', 'Sobre'],
+  ['#faq', 'FAQ'],
+];
+
+const titulosPagina = {
+  home: 'Ítalo Sérgio · IS DEV — Tecnologia para Turismo',
+  projetos: 'Projetos · Ítalo Sérgio · IS DEV',
+  servicos: 'Serviços · Ítalo Sérgio · IS DEV',
+  erros: 'Erros encontrados e corrigidos · Ítalo Sérgio · IS DEV',
+};
+
 export default function App() {
   const [filtro, setFiltro] = useState('todos');
   const passo = usePassoProjetos();
   const [paginas, setPaginas] = useState(1);
   const [pagina, setPagina] = useState(paginaDoHash);
+  const [menuAberto, setMenuAberto] = useState(false);
   useEffect(() => {
+    document.title = titulosPagina[pagina] || titulosPagina.home;
+  }, [pagina]);
+  useEffect(() => {
+    // Ancora de secao da home (#processo, #sobre...): funciona tambem a
+    // partir das paginas internas, voltando para a home e rolando ate ela.
+    const rolarParaAncora = () => {
+      const hash = window.location.hash;
+      if (!hash || hash === '#topo') { window.scrollTo(0, 0); return; }
+      if (hash.startsWith('#/')) { window.scrollTo(0, 0); return; }
+      const alvo = document.querySelector(hash);
+      if (alvo) alvo.scrollIntoView({ behavior: 'smooth' });
+    };
     const aoMudarHash = () => {
-      const nova = paginaDoHash();
-      setPagina(nova);
-      if (nova !== 'home') window.scrollTo(0, 0);
+      setPagina(paginaDoHash());
+      setMenuAberto(false);
+      // Espera a home renderizar antes de procurar a secao.
+      requestAnimationFrame(() => setTimeout(rolarParaAncora, 30));
     };
     window.addEventListener('hashchange', aoMudarHash);
+    if (window.location.hash && !window.location.hash.startsWith('#/')) {
+      requestAnimationFrame(() => setTimeout(rolarParaAncora, 30));
+    }
     return () => window.removeEventListener('hashchange', aoMudarHash);
   }, []);
   const filtrados = projetos.filter((p) => filtro === 'todos' || p.categoria === filtro);
@@ -357,19 +448,34 @@ export default function App() {
           </span>
         </a>
         <nav className="nav">
-          <a href="#eloturi">EloTuri</a>
-          <a href="#/servicos">Serviços</a>
-          <a href="#/projetos">Projetos</a>
-          <a href="#processo">Processo</a>
-          <a href="#sobre">Sobre</a>
-          <a href="#faq">FAQ</a>
+          {linksMenu.map(([href, rotulo]) => <a key={href} href={href}>{rotulo}</a>)}
           <a className="btn btn-ciano btn-header" href={contato.whatsapp} target="_blank" rel="noreferrer">
             Falar no WhatsApp
           </a>
         </nav>
+        <button
+          type="button"
+          className="menu-botao"
+          aria-expanded={menuAberto}
+          aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+          onClick={() => setMenuAberto((aberto) => !aberto)}
+        >
+          <span /><span /><span />
+        </button>
+        {menuAberto && (
+          <nav className="menu-mobile" aria-label="Menu">
+            {linksMenu.map(([href, rotulo]) => (
+              <a key={href} href={href} onClick={() => setMenuAberto(false)}>{rotulo}</a>
+            ))}
+            <a href="#/erros" onClick={() => setMenuAberto(false)}>Erros corrigidos</a>
+            <a className="btn btn-ciano" href={contato.whatsapp} target="_blank" rel="noreferrer">
+              Falar no WhatsApp
+            </a>
+          </nav>
+        )}
       </header>
 
-      {pagina === 'projetos' ? <PaginaProjetos /> : pagina === 'servicos' ? <PaginaServicos /> : (
+      {pagina === 'projetos' ? <PaginaProjetos /> : pagina === 'servicos' ? <PaginaServicos /> : pagina === 'erros' ? <PaginaErros /> : (
       <main id="topo">
         <section className="hero">
           <div className="wrap hero-grid">
@@ -457,7 +563,7 @@ export default function App() {
             <p className="eyebrow">Portfólio</p>
             <h2>Projetos publicados</h2>
             <p className="lead">
-              Sites reais de prospecção e conceitos fictícios — novos projetos entram aqui todos os dias.
+              Sites de empresas reais em prospecção e conceitos fictícios — novos projetos entram aqui todos os dias.
             </p>
             <div className="filtros" role="tablist" aria-label="Filtrar projetos">
               {filtros.map(([id, rotulo]) => (
@@ -611,7 +717,7 @@ export default function App() {
       <footer className="footer">
         <div className="wrap footer-base">
           <p className="footer-brand"><img className="footer-logo" src="/images/logo-is-dev.webp" alt="Logo IS DEV" /> © Ítalo Sérgio · IS DEV — Barreirinhas, Maranhão</p>
-          <p>Portfólio V3 · atualizado diariamente</p>
+          <p>Portfólio V3 · atualizado diariamente · <a className="footer-link" href="#/erros">Erros encontrados e corrigidos</a></p>
         </div>
       </footer>
 
