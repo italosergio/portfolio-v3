@@ -1,4 +1,16 @@
+<div align="center">
+
 # Portfólio V3 — Ítalo Sérgio (IS DEV)
+
+### Technology for tourism in the Lençóis Maranhenses — EloTuri as the main product
+
+[![Live site](https://img.shields.io/badge/Live-is--dev--portfolio.vercel.app-0A1F44?style=for-the-badge)](https://is-dev-portfolio.vercel.app)
+
+<img src="docs/screenshot.webp" alt="Screenshot of the portfolio homepage" width="100%" />
+
+</div>
+
+---
 
 Portfólio pessoal de **Ítalo Sérgio**, programador de **tecnologia para turismo**
 nos Lençóis Maranhenses, com o **EloTuri** como produto principal.
