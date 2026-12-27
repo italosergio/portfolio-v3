@@ -261,4 +261,15 @@ export const projetos = [
     imagem: '/images/capa-mauma-turismo-hero.webp',
     tags: ['Agência', 'Turismo'],
   },
+  {
+    nome: 'Panela de Carnaúba',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício · restaurante',
+    lancamento: '27/12/2026',
+    descricao: 'Restaurante fictício de cozinha maranhense em Barreirinhas, em linguagem de feira livre — toldo listrado, cardápio em abas com preços em etiquetas, galeria com zoom e reserva pelo WhatsApp.',
+    url: 'https://panela-de-carnauba.vercel.app',
+    github: 'https://github.com/italosergio/panela-de-carnauba',
+    imagem: '/images/capa-panela-de-carnauba-hero.webp',
+    tags: ['Restaurante', 'Cozinha maranhense'],
+  },
 ];
