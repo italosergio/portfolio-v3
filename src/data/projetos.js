@@ -272,4 +272,15 @@ export const projetos = [
     imagem: '/images/capa-panela-de-carnauba-hero.webp',
     tags: ['Restaurante', 'Cozinha maranhense'],
   },
+  {
+    nome: 'Alpha Tour',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    lancamento: '27/12/2026',
+    descricao: 'Site-prévia para agência de turismo de Barreirinhas, em linguagem de plataforma de reservas, com barra de consulta, experiências nos Lençóis sob consulta, galeria com zoom e reserva direta pelo WhatsApp da empresa.',
+    url: 'https://alpha-tour.vercel.app',
+    github: 'https://github.com/italosergio/alpha-tour',
+    imagem: '/images/capa-alpha-tour-hero.webp',
+    tags: ['Agência', 'Passeios'],
+  },
 ];
