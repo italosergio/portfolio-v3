@@ -3,6 +3,11 @@ import { contato, produtoPrincipal, projetos } from './data/projetos.js';
 import { categoriasSistemasIA, servicosPrincipais } from './data/servicos.js';
 import { auditorias } from './data/erros.js';
 
+// Total de projetos publicados (Ítalo, 27/12/2026): o número exibido no
+// botão de projetos, na seção da home e na página dedicada é sempre o
+// total, calculado dos dados para acompanhar os próximos sites.
+const totalProjetos = projetos.length;
+
 const filtros = [
   ['todos', 'Todos'],
   ['cliente', 'Empresas reais'],
@@ -148,9 +153,9 @@ function PaginaProjetos() {
         <div className="wrap">
           <a className="voltar" href="#topo">← Voltar para a página inicial</a>
           <p className="eyebrow">Portfólio completo</p>
-          <h2>Todos os projetos</h2>
+          <h2>Todos os projetos ({totalProjetos})</h2>
           <p className="lead">
-            {projetos.length} projetos publicados — empresas reais de prospecção e conceitos fictícios de turismo,
+            {totalProjetos} projetos publicados — empresas reais de prospecção e conceitos fictícios de turismo,
             atualizados todos os dias. Pesquise por categoria, nome ou data de lançamento.
           </p>
 
@@ -174,8 +179,8 @@ function PaginaProjetos() {
               )}
             </label>
             <p className="contagem-projetos" aria-live="polite">
-              Mostrando <strong>{visiveis.length}</strong> de {projetos.length}{' '}
-              {projetos.length === 1 ? 'projeto' : 'projetos'}
+              Mostrando <strong>{visiveis.length}</strong> de {totalProjetos}{' '}
+              {totalProjetos === 1 ? 'projeto' : 'projetos'}
             </p>
           </div>
 
@@ -188,7 +193,7 @@ function PaginaProjetos() {
                 aria-pressed={categoria === 'todas'}
                 onClick={() => setCategoria('todas')}
               >
-                Todas ({projetos.length})
+                Todas ({totalProjetos})
               </button>
               {categorias.map(({ nome, total }) => (
                 <button
@@ -209,7 +214,7 @@ function PaginaProjetos() {
             <div className="filtros filtros-pagina" role="group" aria-label="Filtrar projetos por tipo">
               {filtros.map(([id, rotulo]) => {
                 const total = id === 'todos'
-                  ? projetos.length
+                  ? totalProjetos
                   : projetos.filter((p) => p.categoria === id).length;
                 return (
                   <button
@@ -361,7 +366,7 @@ function PaginaServicos() {
             <a className="btn btn-ciano btn-big" href={contato.whatsapp} target="_blank" rel="noreferrer">
               Pedir orçamento no WhatsApp {contato.whatsappNumero}
             </a>
-            <a className="btn btn-ghost btn-big" href="#/projetos">Ver projetos publicados</a>
+            <a className="btn btn-ghost btn-big" href="#/projetos">Ver projetos publicados ({totalProjetos})</a>
           </div>
 
           <div className="busca-projetos busca-servicos">
@@ -581,7 +586,7 @@ export default function App() {
               </p>
               <div className="hero-cta">
                 <a className="btn btn-ciano btn-big" href="#eloturi">Conhecer o EloTuri</a>
-                <a className="btn btn-ghost btn-big" href="#projetos">Ver projetos</a>
+                <a className="btn btn-ghost btn-big" href="#projetos">Ver projetos ({totalProjetos})</a>
               </div>
             </div>
             <figure className="foto-hero">
@@ -652,7 +657,8 @@ export default function App() {
             <p className="eyebrow">Portfólio</p>
             <h2>Projetos publicados</h2>
             <p className="lead">
-              Sites de empresas reais em prospecção e conceitos fictícios — novos projetos entram aqui todos os dias.
+              {totalProjetos} projetos publicados — sites de empresas reais em prospecção e conceitos fictícios,
+              com novos projetos entrando aqui todos os dias.
             </p>
             <div className="filtros" role="tablist" aria-label="Filtrar projetos">
               {filtros.map(([id, rotulo]) => (
@@ -678,7 +684,7 @@ export default function App() {
                   Ver mais projetos ↓
                 </button>
               )}
-              <a className="btn btn-ciano btn-big" href="#/projetos">Ver todos os projetos →</a>
+              <a className="btn btn-ciano btn-big" href="#/projetos">Ver todos os projetos ({totalProjetos}) →</a>
             </div>
           </div>
         </section>
@@ -754,7 +760,7 @@ export default function App() {
                   projetos publicados neste portfólio.
                 </p>
                 <div className="sobre-numeros">
-                  <div><strong>{projetos.length}</strong><span>projetos publicados</span></div>
+                  <div><strong>{totalProjetos}</strong><span>projetos publicados</span></div>
                   <div><strong>21</strong><span>hospedagens no EloTuri</span></div>
                   <div><strong>Diário</strong><span>site novo e evolução</span></div>
                 </div>
@@ -762,7 +768,7 @@ export default function App() {
                   <a className="btn btn-ciano btn-big" href={contato.whatsapp} target="_blank" rel="noreferrer">
                     Falar comigo no WhatsApp
                   </a>
-                  <a className="btn btn-ghost btn-big" href="#/projetos">Ver projetos</a>
+                  <a className="btn btn-ghost btn-big" href="#/projetos">Ver projetos ({totalProjetos})</a>
                 </div>
                 <p className="sobre-redes">
                   <a href={contato.github} target="_blank" rel="noreferrer">GitHub @{contato.githubHandle}</a>
