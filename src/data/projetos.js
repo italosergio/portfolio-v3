@@ -426,4 +426,15 @@ export const projetos = [
     imagem: '/images/capa-saldo-do-dia-hero.webp',
     tags: ['Passeios', 'Extrato em bobina'],
   },
+  {
+    nome: 'Pousada Cactus',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · cliente real',
+    lancamento: '28/12/2026',
+    descricao: 'Site-prévia para pousada no centro de Barreirinhas, com logo e fotos reais da marca, quartos e comodidades, galeria e reserva direta pelo WhatsApp da empresa, com valor sob consulta.',
+    url: 'https://pousada-cactus.vercel.app',
+    github: 'https://github.com/italosergio/pousada-cactus',
+    imagem: '/images/capa-pousada-cactus-hero.webp',
+    tags: ['Hospedagem', 'Pousada'],
+  },
 ];
