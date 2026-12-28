@@ -283,4 +283,15 @@ export const projetos = [
     imagem: '/images/capa-alpha-tour-hero.webp',
     tags: ['Agência', 'Passeios'],
   },
+  {
+    nome: 'Paralelo Dois',
+    categoria: 'conceito',
+    rotulo: 'Conceito fictício · passeios',
+    lancamento: '28/12/2026',
+    descricao: 'Expedições fictícias por coordenada nos Lençóis: o site é uma carta de navegação em tela cheia, com mapa aéreo plotado, 4 pontos-mira clicáveis, tabela comparativa, protocolo de campo e reserva pelo WhatsApp.',
+    url: 'https://paralelo-dois.vercel.app',
+    github: 'https://github.com/italosergio/paralelo-dois',
+    imagem: '/images/capa-paralelo-dois-hero.webp',
+    tags: ['Passeios', 'Mapa interativo'],
+  },
 ];
