@@ -437,4 +437,15 @@ export const projetos = [
     imagem: '/images/capa-pousada-cactus-hero.webp',
     tags: ['Hospedagem', 'Pousada'],
   },
+  {
+    nome: 'Hostel Em Boas Mãos',
+    categoria: 'cliente',
+    rotulo: 'Cliente real · hostel',
+    lancamento: '28/12/2026',
+    descricao: 'Site para hostel em Barreirinhas desde 2014, com logo, fotos e tipologia reais da casa, quartos, café da manhã, galeria e reserva direta pelo WhatsApp da empresa, com valor sob consulta.',
+    url: 'https://hostel-em-boas-maos.vercel.app',
+    github: 'https://github.com/italosergio/hostel-em-boas-maos',
+    imagem: '/images/capa-hostel-em-boas-maos-hero.webp',
+    tags: ['Hospedagem', 'Hostel'],
+  },
 ];
