@@ -386,4 +386,14 @@ export const detalhesProjetos = {
     intuito:
       'Site de cliente real, feito para transformar a reputação de quem recebe bem desde 2014 numa presença digital à altura — encontrável, compartilhável e com reserva direta pelo WhatsApp.',
   },
+  'Jacy Navegantes': {
+    resumo:
+      'Ateliê de bolsas femininas de miçangas feitas à mão em Barreirinhas, onde cada peça nasce conta a conta — do porta-cartões à bolsa de pérolas de festa. A própria marca resume: handmade, feitas para quem busca exclusividade e charme. O site transforma o feed do Instagram numa vitrine organizada, com as peças reais já produzidas pelo ateliê.',
+    construcao:
+      'Portfólio e catálogo em página editorial de ateliê de moda: hero dividido com a bolsa pérola real emoldurada, apresentação da marca, catálogo com filtro por tipo de peça, lightbox completo para ver cada trama de perto e encomenda em três passos, sempre caindo no WhatsApp da loja com a mensagem já citando a peça escolhida. Sem preço inventado: valor sob consulta, como peça artesanal pede.',
+    tipografia:
+      'Fraunces, serifada editorial com itálico dourado nos destaques, combinada à Jost limpa e espaçada nos textos e botões. A letra tem a delicadeza da miçanga e a presença de editorial de moda, sobre fundo areia com azul-marinho e dourado da identidade da marca.',
+    intuito:
+      'Site-prévia de prospecção para uma loja real sem site próprio: dar à artesã um endereço compartilhável onde o catálogo se apresenta inteiro, a cliente escolhe a peça e a conversa de encomenda já começa no WhatsApp — sem depender de rolar o feed atrás de uma foto antiga.',
+  },
 };

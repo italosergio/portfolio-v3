@@ -453,4 +453,15 @@ export const projetos = [
     imagem: '/images/capa-hostel-em-boas-maos-hero.webp',
     tags: ['Hospedagem', 'Hostel'],
   },
+  {
+    nome: 'Jacy Navegantes',
+    categoria: 'cliente',
+    rotulo: 'Prospecção · loja real',
+    lancamento: '29/12/2026',
+    descricao: 'Portfólio e catálogo para ateliê de bolsas de miçangas feitas à mão em Barreirinhas, com logo e fotos reais das peças do Instagram, filtro por tipo, galeria e encomenda direta pelo WhatsApp da loja, com valor sob consulta.',
+    url: 'https://jacy-navegantes.vercel.app',
+    github: 'https://github.com/italosergio/jacy-navegantes',
+    imagem: '/images/capa-jacy-navegantes-hero.webp',
+    tags: ['Loja', 'Catálogo artesanal'],
+  },
 ];
