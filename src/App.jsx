@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { contato, produtoPrincipal, projetos } from './data/projetos.js';
+import { detalhesProjetos } from './data/detalhes-projetos.js';
 import { categoriasSistemasIA, servicosPrincipais } from './data/servicos.js';
 import { auditorias } from './data/erros.js';
 
@@ -39,10 +40,33 @@ function WhatsIcon() {
 }
 
 
-function CardProjeto({ p }) {
+// Modal de detalhes do projeto (Ítalo, 29/12/2026): o card fica limpo, sem
+// botões; ao clicar, abre um modal com fundo fosco, imagem de capa e o
+// texto completo do projeto (ideia, construção, tipografia e intuito).
+// Só dentro do modal o visitante escolhe visitar o site no ar ou o código.
+function detalhesDoProjeto(p) {
+  return detalhesProjetos[p.nome] || {
+    resumo: p.descricao,
+    construcao:
+      'Página de apresentação completa, com abertura de impacto, seções organizadas na ordem em que o visitante decide e chamada de contato pelo WhatsApp sempre a um toque de distância — pensada primeiro para o celular, onde a maioria das reservas acontece.',
+    tipografia:
+      'Títulos com presença e texto de apoio limpo e legível sobre as fotos, numa identidade visual própria para este projeto, sem cara de modelo pronto.',
+    intuito: p.categoria === 'cliente'
+      ? 'Dar a esta empresa real de Barreirinhas um endereço próprio para compartilhar, onde a oferta se apresenta com a cara da marca e o contato acontece direto pelo WhatsApp.'
+      : 'Modelo fictício que demonstra, na prática, uma linguagem visual nova para o turismo dos Lençóis — repertório vivo do que pode ser construído para uma empresa real.',
+  };
+}
+
+function CardProjeto({ p, aoAbrir }) {
   return (
     <article className="card card-link">
-      <a className="card-overlay" href={p.url} target="_blank" rel="noreferrer" aria-label={`Visitar site ${p.nome}`} />
+      <button
+        type="button"
+        className="card-overlay"
+        onClick={aoAbrir}
+        aria-haspopup="dialog"
+        aria-label={`Conhecer o projeto ${p.nome}`}
+      />
       <img className={p.logo ? "card-logo" : ""} src={p.imagem} alt={p.logo ? `Logo ${p.nome}` : p.nome} loading="lazy" />
       <div className="corpo">
         <span className={`chip ${p.categoria}`}>{p.rotulo}</span>
@@ -52,16 +76,142 @@ function CardProjeto({ p }) {
           {p.tags.map((t) => <span key={t} className="chip suave">{t}</span>)}
         </div>
         {p.lancamento && <span className="lancamento">Lançado em {p.lancamento}</span>}
-        <div className="card-acoes">
-          <span className="visitar">Visitar site →</span>
-          {p.github && (
-            <a className="visitar visitar-github" href={p.github} target="_blank" rel="noreferrer" aria-label={`Código do projeto ${p.nome} no GitHub`}>
-              Código no GitHub
+      </div>
+    </article>
+  );
+}
+
+function ModalProjeto({ p, aoFechar }) {
+  const detalhes = detalhesDoProjeto(p);
+  const painelRef = useRef(null);
+  const fecharRef = useRef(null);
+
+  useEffect(() => {
+    const overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    fecharRef.current?.focus();
+
+    const aoTeclar = (evento) => {
+      if (evento.key === 'Escape') {
+        evento.preventDefault();
+        aoFechar();
+        return;
+      }
+      if (evento.key !== 'Tab' || !painelRef.current) return;
+      const focaveis = painelRef.current.querySelectorAll(
+        'a[href], button:not([disabled])',
+      );
+      if (focaveis.length === 0) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (evento.shiftKey && document.activeElement === primeiro) {
+        evento.preventDefault();
+        ultimo.focus();
+      } else if (!evento.shiftKey && document.activeElement === ultimo) {
+        evento.preventDefault();
+        primeiro.focus();
+      }
+    };
+
+    document.addEventListener('keydown', aoTeclar);
+    return () => {
+      document.body.style.overflow = overflowAnterior;
+      document.removeEventListener('keydown', aoTeclar);
+    };
+  }, [aoFechar]);
+
+  return (
+    <div
+      className="modal-fundo"
+      onMouseDown={(evento) => {
+        if (evento.target === evento.currentTarget) aoFechar();
+      }}
+    >
+      <div
+        className="modal-projeto"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Detalhes do projeto ${p.nome}`}
+        ref={painelRef}
+      >
+        <div className="modal-capa">
+          <img src={p.imagem} alt={`Capa do projeto ${p.nome}`} />
+          <button
+            type="button"
+            className="modal-fechar"
+            onClick={aoFechar}
+            aria-label={`Fechar detalhes de ${p.nome}`}
+            ref={fecharRef}
+          >
+            ×
+          </button>
+        </div>
+
+        <div className="modal-corpo">
+          <div className="modal-meta">
+            <span className={`chip ${p.categoria}`}>{p.rotulo}</span>
+            {p.tags.map((t) => <span key={t} className="chip suave">{t}</span>)}
+            {p.lancamento && <span className="lancamento">Lançado em {p.lancamento}</span>}
+          </div>
+          <h3>{p.nome}</h3>
+          <p className="modal-resumo">{detalhes.resumo}</p>
+
+          <div className="modal-secoes">
+            <section className="modal-secao">
+              <h4>Construção</h4>
+              <p>{detalhes.construcao}</p>
+            </section>
+            <section className="modal-secao">
+              <h4>Tipografia</h4>
+              <p>{detalhes.tipografia}</p>
+            </section>
+            <section className="modal-secao">
+              <h4>Intuito</h4>
+              <p>{detalhes.intuito}</p>
+            </section>
+          </div>
+        </div>
+
+        <div className="modal-acoes">
+          <a className="btn btn-ciano btn-big" href={p.url} target="_blank" rel="noreferrer">
+            Visitar site no ar →
+          </a>
+          {p.github ? (
+            <a className="btn btn-ghost btn-big modal-codigo" href={p.github} target="_blank" rel="noreferrer">
+              <img src="/icons/github.svg" alt="" />
+              Visitar código do projeto
             </a>
+          ) : (
+            <span className="modal-sem-codigo">Código privado neste estudo</span>
           )}
         </div>
       </div>
-    </article>
+    </div>
+  );
+}
+
+// Grade de cards com o modal compartilhado: usada na home e na página de
+// projetos, para o clique no card se comportar igual nos dois lugares.
+function GradeProjetos({ lista }) {
+  const [selecionado, setSelecionado] = useState(null);
+  const ultimoFocoRef = useRef(null);
+
+  const abrir = (p) => (evento) => {
+    ultimoFocoRef.current = evento.currentTarget;
+    setSelecionado(p);
+  };
+  const fechar = () => {
+    setSelecionado(null);
+    requestAnimationFrame(() => ultimoFocoRef.current?.focus());
+  };
+
+  return (
+    <>
+      <div className="cards">
+        {lista.map((p) => <CardProjeto key={p.nome} p={p} aoAbrir={abrir(p)} />)}
+      </div>
+      {selecionado && <ModalProjeto p={selecionado} aoFechar={fechar} />}
+    </>
   );
 }
 
@@ -156,7 +306,8 @@ function PaginaProjetos() {
           <h2>Todos os projetos ({totalProjetos})</h2>
           <p className="lead">
             {totalProjetos} projetos publicados — empresas reais de prospecção e conceitos fictícios de turismo,
-            atualizados todos os dias. Pesquise por categoria, nome ou data de lançamento.
+            atualizados todos os dias. Pesquise por categoria, nome ou data de lançamento e clique num
+            projeto para conhecer a ideia, a construção e o intuito antes de visitar o site.
           </p>
 
           <div className="busca-projetos">
@@ -237,9 +388,7 @@ function PaginaProjetos() {
           </div>
 
           {visiveis.length > 0 ? (
-            <div className="cards">
-              {visiveis.map((p) => <CardProjeto key={p.nome} p={p} />)}
-            </div>
+            <GradeProjetos lista={visiveis} />
           ) : (
             <div className="sem-resultados">
               <h3>Nenhum projeto encontrado</h3>
@@ -658,7 +807,8 @@ export default function App() {
             <h2>Projetos publicados</h2>
             <p className="lead">
               {totalProjetos} projetos publicados — sites de empresas reais em prospecção e conceitos fictícios,
-              com novos projetos entrando aqui todos os dias.
+              com novos projetos entrando aqui todos os dias. Clique num projeto para conhecer a ideia,
+              a construção e o intuito antes de visitar o site.
             </p>
             <div className="filtros" role="tablist" aria-label="Filtrar projetos">
               {filtros.map(([id, rotulo]) => (
@@ -671,9 +821,7 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <div className="cards">
-              {visiveis.map((p) => <CardProjeto key={p.nome} p={p} />)}
-            </div>
+            <GradeProjetos lista={visiveis} />
             <div className="ver-todos">
               {temMais && (
                 <button
