@@ -9,6 +9,11 @@
 // nome ou data — a categoria da busca é a PRIMEIRA tag do projeto
 // (ex.: 'Agência', 'Restaurante', 'Hospedagem', 'Transfers'), então o
 // projeto novo já entra na busca ao ser adicionado, sem cadastro extra.
+// REGRA (Ítalo, 29/12/2026): clicar no card abre um modal com fundo fosco,
+// capa e o texto completo do projeto (ideia, construção, tipografia e
+// intuito), escrito em detalhes-projetos.js com a mesma chave (nome).
+// Os botões "Visitar site no ar" e "Visitar código do projeto" ficam só
+// dentro do modal — o card permanece limpo, sem botões.
 export const contato = {
   whatsapp: 'https://wa.me/5588994693031',
   whatsappNumero: '(88) 99469-3031',
